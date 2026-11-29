@@ -1,0 +1,27 @@
+{
+  "repository": "swipt-automation/Swipterm",
+  "tag": "nightly",
+  "prerelease": true,
+  "version": "0.1.0",
+  "build": 35,
+  "packages": [
+    {
+      "asset": "Swipterm-iphoneos-arm64.deb",
+      "control": "Package: io.nekohasekai.swipterm\nName: Swipterm\nVersion: 0.1.0~nightly.35\nArchitecture: iphoneos-arm64\nMaintainer: nekohasekai <i@sekai.icu>\nAuthor: nekohasekai <i@sekai.icu>\nSection: Terminal Support\nPriority: optional\nDepends: firmware (>= 15.0)\nInstalled-Size: 30757\nHomepage: https://github.com/swipt-automation/Swipterm\nDescription: A Linux environment and Ghostty-based terminal for iOS.\n Boots unmodified ARM64 Linux kernels with a custom ARM64 emulator and\n native Ghostty terminal on iOS.",
+      "size": 16790988,
+      "md5": "8bce482dde4de7a89b76e7c4c13a58fe",
+      "sha1": "f16285b28964f462e1036dbc69cef770ae801739",
+      "sha256": "1361f402d18a95f90e2075f9f7d647ebc27511f22c21fc59f99d6bf9c88cd756",
+      "sha512": "c7df02b6a95fa0683159c5a94c02c838c6ab2c9ac2778e1c00a5790e8f5e99d50aef5e3194b19086b2e1111af20e8397578fb91ec368664a41877dcfe2f2b809"
+    },
+    {
+      "asset": "Swipterm-iphoneos-arm64e.deb",
+      "control": "Package: io.nekohasekai.swipterm\nName: Swipterm\nVersion: 0.1.0~nightly.35\nArchitecture: iphoneos-arm64e\nMaintainer: nekohasekai <i@sekai.icu>\nAuthor: nekohasekai <i@sekai.icu>\nSection: Terminal Support\nPriority: optional\nDepends: firmware (>= 15.0)\nInstalled-Size: 30757\nHomepage: https://github.com/swipt-automation/Swipterm\nDescription: A Linux environment and Ghostty-based terminal for iOS.\n Boots unmodified ARM64 Linux kernels with a custom ARM64 emulator and\n native Ghostty terminal on iOS.",
+      "size": 16790794,
+      "md5": "f7d66a44efa193af994bdae4d1af49a8",
+      "sha1": "d76e4ea472c8a93553b02bd63154692dc54ec822",
+      "sha256": "8f453ac25ebfef289ee094ee98efbc27a6af1061a4ea8cd2a34e5299f5c13434",
+      "sha512": "d92b8d832e5b88bd5277d4fdb943bf238da20c0f0b8842500cf5f6ab70d209d51185489062afd20f61fd9cc788bbdbfe8fba7d26d0f3cba6cf332f2854666e1b"
+    }
+  ]
+}
