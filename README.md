@@ -1,6 +1,7 @@
 # Swipt Packages
 
-APT repository for [Swipt](https://swipt.io) iOS packages.
+APT repository for [Swipt](https://swipt.io) iOS packages:
 
-- Stable: `https://apt.swipt.io/`
-- Nightly: `https://apt.swipt.io/nightly/`
+```text
+https://apt.swipt.io/nightly/
+```

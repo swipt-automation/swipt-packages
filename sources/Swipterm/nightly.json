@@ -2,9 +2,6 @@
   "repository": "swipt-automation/Swipterm",
   "tag": "nightly",
   "prerelease": true,
-  "updated_at": "2026-11-29T13:37:45Z",
-  "version": "0.1.0",
-  "build": 35,
   "packages": [
     {
       "asset": "Swipterm-iphoneos-arm64.deb",

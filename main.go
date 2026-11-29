@@ -3,7 +3,6 @@ package main
 import (
 	"bytes"
 	"cmp"
-	"compress/gzip"
 	"crypto/md5"
 	"crypto/sha1"
 	"crypto/sha256"
@@ -23,26 +22,21 @@ import (
 )
 
 const (
-	siteDomain           = "apt.swipt.io"
-	baseURL              = "https://" + siteDomain + "/"
-	outputRoot           = "build/site"
-	sourcesRoot          = "sources"
-	assetsRoot           = "assets"
-	defaultArchitectures = "iphoneos-arm iphoneos-arm64 iphoneos-arm64e"
+	baseURL     = "https://apt.swipt.io/"
+	outputRoot  = "build/site"
+	sourcesRoot = "sources"
+	assetsRoot  = "assets"
 )
 
 type releaseSource struct {
 	Repository string       `json:"repository"`
 	Tag        string       `json:"tag"`
 	Prerelease bool         `json:"prerelease"`
-	Version    string       `json:"version"`
-	Build      json.Number  `json:"build,omitempty"`
 	Packages   []debPackage `json:"packages"`
 }
 
 type debPackage struct {
 	Asset   string `json:"asset"`
-	URL     string `json:"url,omitempty"`
 	Control string `json:"control"`
 	Size    int64  `json:"size"`
 	MD5     string `json:"md5"`
@@ -53,7 +47,6 @@ type debPackage struct {
 
 type packageEntry struct {
 	pkg         debPackage
-	project     string
 	prerelease  bool
 	downloadURL string
 	iconRelPath string
@@ -81,6 +74,22 @@ type packageSummary struct {
 	architectures []string
 }
 
+type channelSpec struct {
+	dir         string
+	url         string
+	relRoot     string
+	origin      string
+	label       string
+	suite       string
+	codename    string
+	description string
+	nightly     bool
+	hasStable   bool
+	cydiaIcon   []byte
+	entries     []packageEntry
+	now         time.Time
+}
+
 func main() {
 	if err := os.RemoveAll(outputRoot); err != nil {
 		log.Fatal(err)
@@ -100,12 +109,6 @@ func main() {
 	if err := os.WriteFile(filepath.Join(outputRoot, "icon.svg"), faviconSVG, 0o644); err != nil {
 		log.Fatal(err)
 	}
-	if err := os.WriteFile(filepath.Join(outputRoot, "CNAME"), []byte(siteDomain+"\n"), 0o644); err != nil {
-		log.Fatal(err)
-	}
-	if err := os.WriteFile(filepath.Join(outputRoot, ".nojekyll"), nil, 0o644); err != nil {
-		log.Fatal(err)
-	}
 
 	entries := loadEntries()
 	var stableEntries []packageEntry
@@ -116,34 +119,57 @@ func main() {
 	}
 
 	now := time.Now().UTC()
-	buildChannel(channelSpec{
-		dir:         outputRoot,
-		url:         baseURL,
-		relRoot:     "",
-		origin:      "Swipt",
-		label:       "Swipt",
-		suite:       "stable",
-		codename:    "swipt",
-		description: "Official APT repository for Swipt iOS packages.",
-		nightly:     false,
-		cydiaIcon:   cydiaIcon,
-		entries:     stableEntries,
-		now:         now,
-	})
-	buildChannel(channelSpec{
-		dir:         filepath.Join(outputRoot, "nightly"),
-		url:         baseURL + "nightly/",
-		relRoot:     "../",
-		origin:      "Swipt Nightly",
-		label:       "Swipt Nightly",
-		suite:       "nightly",
-		codename:    "swipt-nightly",
-		description: "Official APT repository for Swipt iOS packages (including nightly builds).",
-		nightly:     true,
-		cydiaIcon:   cydiaIcon,
-		entries:     entries,
-		now:         now,
-	})
+	hasStable := len(stableEntries) > 0
+
+	if hasStable {
+		buildChannel(channelSpec{
+			dir:         outputRoot,
+			url:         baseURL,
+			relRoot:     "",
+			origin:      "Swipt",
+			label:       "Swipt",
+			suite:       "stable",
+			codename:    "swipt",
+			description: "Official APT repository for Swipt iOS packages.",
+			nightly:     false,
+			hasStable:   true,
+			cydiaIcon:   cydiaIcon,
+			entries:     stableEntries,
+			now:         now,
+		})
+	} else {
+		if err := os.WriteFile(filepath.Join(outputRoot, "CydiaIcon.png"), cydiaIcon, 0o644); err != nil {
+			log.Fatal(err)
+		}
+		rootLanding := renderLandingPage(channelSpec{
+			url:         baseURL + "nightly/",
+			relRoot:     "",
+			description: "Official APT repository for Swipt iOS packages (nightly builds).",
+			nightly:     true,
+			hasStable:   false,
+		}, summarizePackages(entries))
+		if err := os.WriteFile(filepath.Join(outputRoot, "index.html"), []byte(rootLanding), 0o644); err != nil {
+			log.Fatal(err)
+		}
+	}
+
+	if len(entries) > 0 {
+		buildChannel(channelSpec{
+			dir:         filepath.Join(outputRoot, "nightly"),
+			url:         baseURL + "nightly/",
+			relRoot:     "../",
+			origin:      "Swipt Nightly",
+			label:       "Swipt Nightly",
+			suite:       "nightly",
+			codename:    "swipt-nightly",
+			description: "Official APT repository for Swipt iOS packages (including nightly builds).",
+			nightly:     true,
+			hasStable:   hasStable,
+			cydiaIcon:   cydiaIcon,
+			entries:     entries,
+			now:         now,
+		})
+	}
 }
 
 func loadEntries() []packageEntry {
@@ -194,18 +220,14 @@ func loadEntries() []packageEntry {
 				log.Fatalf("%s/%s: %v", project, file.Name(), err)
 			}
 			for _, pkg := range src.Packages {
-				downloadURL := pkg.URL
-				if downloadURL == "" {
-					downloadURL = "https://github.com/" + src.Repository + "/releases/download/" + src.Tag + "/" + pkg.Asset
-				}
+				downloadURL := "https://github.com/" + src.Repository + "/releases/download/" + src.Tag + "/" + pkg.Asset
 				control := strings.TrimSpace(pkg.Control)
 				if iconRelPath != "" && controlField(control, "Icon") == "" {
-					control = setControlField(control, "Icon", baseURL+iconRelPath)
+					control += "\nIcon: " + baseURL + iconRelPath
 				}
 				pkg.Control = control
 				entries = append(entries, packageEntry{
 					pkg:         pkg,
-					project:     project,
 					prerelease:  src.Prerelease,
 					downloadURL: downloadURL,
 					iconRelPath: iconRelPath,
@@ -228,21 +250,6 @@ func loadEntries() []packageEntry {
 	return entries
 }
 
-type channelSpec struct {
-	dir         string
-	url         string
-	relRoot     string
-	origin      string
-	label       string
-	suite       string
-	codename    string
-	description string
-	nightly     bool
-	cydiaIcon   []byte
-	entries     []packageEntry
-	now         time.Time
-}
-
 func buildChannel(spec channelSpec) {
 	if err := os.MkdirAll(spec.dir, 0o755); err != nil {
 		log.Fatal(err)
@@ -252,7 +259,11 @@ func buildChannel(spec channelSpec) {
 	}
 
 	var packagesBuilder strings.Builder
+	var architectures []string
 	for _, entry := range spec.entries {
+		if entry.arch != "" && !slices.Contains(architectures, entry.arch) {
+			architectures = append(architectures, entry.arch)
+		}
 		fmt.Fprintf(
 			&packagesBuilder,
 			"%s\nFilename: %s\nSize: %d\nMD5sum: %s\nSHA1: %s\nSHA256: %s\nSHA512: %s\n\n",
@@ -265,55 +276,22 @@ func buildChannel(spec channelSpec) {
 			entry.pkg.SHA512,
 		)
 	}
+	slices.Sort(architectures)
 	packagesRaw := []byte(packagesBuilder.String())
+	xzBytes := compressXZ(packagesRaw)
 
-	var gzBuf bytes.Buffer
-	gzWriter, err := gzip.NewWriterLevel(&gzBuf, gzip.BestCompression)
-	if err != nil {
-		log.Fatal(err)
-	}
-	if _, err := gzWriter.Write(packagesRaw); err != nil {
-		log.Fatal(err)
-	}
-	if err := gzWriter.Close(); err != nil {
-		log.Fatal(err)
-	}
-
-	// Irisin Stage 1 requests Packages.bz2 before probing Release-listed suffixes (Irisin Repository.swift:189-194).
-	bz2Bytes := compressExternal(packagesRaw, "bzip2", "-9", "-c")
-	xzBytes := compressExternal(packagesRaw, "xz", "-9e", "-c")
-
+	// Cloudflare caches .gz and .bz2 for 4h by extension while leaving Release, Packages, and .xz at origin 600s TTL.
 	artifacts := []indexArtifact{
 		newIndexArtifact("Packages", packagesRaw),
-		newIndexArtifact("Packages.bz2", bz2Bytes),
-		newIndexArtifact("Packages.gz", gzBuf.Bytes()),
 		newIndexArtifact("Packages.xz", xzBytes),
 	}
-
 	for _, artifact := range artifacts {
 		if err := os.WriteFile(filepath.Join(spec.dir, artifact.name), artifact.data, 0o644); err != nil {
 			log.Fatal(err)
 		}
-		for _, hashDir := range []struct {
-			algo   string
-			digest string
-		}{
-			{algo: "MD5Sum", digest: artifact.md5},
-			{algo: "SHA1", digest: artifact.sha1},
-			{algo: "SHA256", digest: artifact.sha256},
-			{algo: "SHA512", digest: artifact.sha512},
-		} {
-			targetDir := filepath.Join(spec.dir, "by-hash", hashDir.algo)
-			if err := os.MkdirAll(targetDir, 0o755); err != nil {
-				log.Fatal(err)
-			}
-			if err := os.WriteFile(filepath.Join(targetDir, hashDir.digest), artifact.data, 0o644); err != nil {
-				log.Fatal(err)
-			}
-		}
 	}
 
-	releaseText := renderRelease(spec, artifacts)
+	releaseText := renderRelease(spec, architectures, artifacts)
 	if err := os.WriteFile(filepath.Join(spec.dir, "Release"), []byte(releaseText), 0o644); err != nil {
 		log.Fatal(err)
 	}
@@ -338,29 +316,29 @@ func newIndexArtifact(name string, data []byte) indexArtifact {
 	}
 }
 
-func compressExternal(input []byte, name string, args ...string) []byte {
-	cmd := exec.Command(name, args...)
+func compressXZ(input []byte) []byte {
+	cmd := exec.Command("xz", "-9e", "-c")
 	cmd.Stdin = bytes.NewReader(input)
 	var stdout, stderr bytes.Buffer
 	cmd.Stdout = &stdout
 	cmd.Stderr = &stderr
 	if err := cmd.Run(); err != nil {
-		log.Fatalf("%s: %v: %s", name, err, stderr.String())
+		log.Fatalf("xz: %v: %s", err, stderr.String())
 	}
 	return stdout.Bytes()
 }
 
-func renderRelease(spec channelSpec, artifacts []indexArtifact) string {
+func renderRelease(spec channelSpec, architectures []string, artifacts []indexArtifact) string {
 	// Sileo rejects repositories whose Release omits Architectures or Components (Sileo RepoManager.swift:629-656).
 	var builder strings.Builder
 	fmt.Fprintf(
 		&builder,
-		"Origin: %s\nLabel: %s\nSuite: %s\nVersion: 1.0\nCodename: %s\nArchitectures: %s\nComponents: main\nAcquire-By-Hash: yes\nDescription: %s\nDate: %s\n",
+		"Origin: %s\nLabel: %s\nSuite: %s\nVersion: 1.0\nCodename: %s\nArchitectures: %s\nComponents: main\nDescription: %s\nDate: %s\n",
 		spec.origin,
 		spec.label,
 		spec.suite,
 		spec.codename,
-		defaultArchitectures,
+		strings.Join(architectures, " "),
 		spec.description,
 		spec.now.Format("Mon, 02 Jan 2006 15:04:05 +0000"),
 	)
@@ -398,9 +376,14 @@ func summarizePackages(entries []packageEntry) []packageSummary {
 				homepage:    controlField(entry.pkg.Control, "Homepage"),
 				iconRelPath: entry.iconRelPath,
 			}
+			if entry.arch != "" {
+				summary.architectures = []string{entry.arch}
+			}
 			byID[entry.packageID] = summary
+			continue
 		}
-		if compareDebianVersion(entry.version, summary.version) > 0 {
+		cmpVer := compareDebianVersion(entry.version, summary.version)
+		if cmpVer > 0 {
 			summary.version = entry.version
 			if desc := controlField(entry.pkg.Control, "Description"); desc != "" {
 				summary.description = desc
@@ -411,8 +394,11 @@ func summarizePackages(entries []packageEntry) []packageSummary {
 			if entry.iconRelPath != "" {
 				summary.iconRelPath = entry.iconRelPath
 			}
-		}
-		if entry.arch != "" && !slices.Contains(summary.architectures, entry.arch) {
+			summary.architectures = nil
+			if entry.arch != "" {
+				summary.architectures = []string{entry.arch}
+			}
+		} else if cmpVer == 0 && entry.arch != "" && !slices.Contains(summary.architectures, entry.arch) {
 			summary.architectures = append(summary.architectures, entry.arch)
 		}
 	}
@@ -433,56 +419,61 @@ func summarizePackages(entries []packageEntry) []packageSummary {
 
 func renderLandingPage(spec channelSpec, packages []packageSummary) string {
 	title := "Swipt Packages"
-	stableHref := "./"
-	nightlyHref := "nightly/"
-	stableClass := "tab active"
-	nightlyClass := "tab"
-	if spec.nightly {
+	if spec.nightly && spec.hasStable {
 		title = "Swipt Packages · Nightly"
-		stableHref = "../"
-		nightlyHref = "./"
-		stableClass = "tab"
-		nightlyClass = "tab active"
+	}
+
+	tabsHTML := ""
+	if spec.hasStable {
+		stableHref := "./"
+		nightlyHref := "nightly/"
+		stableClass := "tab active"
+		nightlyClass := "tab"
+		if spec.nightly {
+			stableHref = "../"
+			nightlyHref = "./"
+			stableClass = "tab"
+			nightlyClass = "tab active"
+		}
+		tabsHTML = fmt.Sprintf(
+			`<nav class="tabs" aria-label="Channel"><a class="%s" href="%s">Stable</a><a class="%s" href="%s">Nightly</a></nav>`,
+			stableClass,
+			html.EscapeString(stableHref),
+			nightlyClass,
+			html.EscapeString(nightlyHref),
+		)
 	}
 
 	var packagesHTML strings.Builder
-	if len(packages) == 0 {
+	packagesHTML.WriteString(`<div class="pkg-list">`)
+	for _, pkg := range packages {
+		iconTag := ""
+		if pkg.iconRelPath != "" {
+			iconTag = fmt.Sprintf(`<img class="pkg-icon" src="%s" alt="">`, html.EscapeString(spec.relRoot+pkg.iconRelPath))
+		}
+		nameHTML := html.EscapeString(pkg.name)
+		if pkg.homepage != "" {
+			nameHTML = fmt.Sprintf(`<a href="%s">%s</a>`, html.EscapeString(pkg.homepage), nameHTML)
+		}
+		meta := pkg.version
+		if len(pkg.architectures) > 0 {
+			meta += " · " + strings.Join(pkg.architectures, ", ")
+		}
+		descHTML := ""
+		if pkg.description != "" {
+			descHTML = fmt.Sprintf(`<p class="pkg-desc">%s</p>`, html.EscapeString(pkg.description))
+		}
 		fmt.Fprintf(
 			&packagesHTML,
-			`<p class="empty">No stable releases have been published yet. Preview builds are available in <a href="%s">Nightly</a>.</p>`,
-			html.EscapeString(nightlyHref),
+			`<article class="pkg">%s<div class="pkg-body"><div class="pkg-head"><span class="pkg-name">%s</span><span class="pkg-ver">%s</span></div><div class="pkg-id">%s</div>%s</div></article>`,
+			iconTag,
+			nameHTML,
+			html.EscapeString(meta),
+			html.EscapeString(pkg.packageID),
+			descHTML,
 		)
-	} else {
-		packagesHTML.WriteString(`<div class="pkg-list">`)
-		for _, pkg := range packages {
-			iconTag := ""
-			if pkg.iconRelPath != "" {
-				iconTag = fmt.Sprintf(`<img class="pkg-icon" src="%s" alt="">`, html.EscapeString(spec.relRoot+pkg.iconRelPath))
-			}
-			nameHTML := html.EscapeString(pkg.name)
-			if pkg.homepage != "" {
-				nameHTML = fmt.Sprintf(`<a href="%s">%s</a>`, html.EscapeString(pkg.homepage), nameHTML)
-			}
-			meta := pkg.version
-			if len(pkg.architectures) > 0 {
-				meta += " · " + strings.Join(pkg.architectures, ", ")
-			}
-			descHTML := ""
-			if pkg.description != "" {
-				descHTML = fmt.Sprintf(`<p class="pkg-desc">%s</p>`, html.EscapeString(pkg.description))
-			}
-			fmt.Fprintf(
-				&packagesHTML,
-				`<article class="pkg">%s<div class="pkg-body"><div class="pkg-head"><span class="pkg-name">%s</span><span class="pkg-ver">%s</span></div><div class="pkg-id">%s</div>%s</div></article>`,
-				iconTag,
-				nameHTML,
-				html.EscapeString(meta),
-				html.EscapeString(pkg.packageID),
-				descHTML,
-			)
-		}
-		packagesHTML.WriteString(`</div>`)
 	}
+	packagesHTML.WriteString(`</div>`)
 
 	return fmt.Sprintf(`<!doctype html>
 <html lang="en">
@@ -507,8 +498,6 @@ h1 { margin: 0; font-size: 24px; letter-spacing: -.01em; }
 code.url { display: block; padding: 11px 14px; border-radius: 12px; background: var(--surface); font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; user-select: all; overflow-x: auto; }
 .panel { border-top: 1px solid var(--border); padding-top: 18px; margin-top: 20px; }
 h2 { margin: 0 0 12px; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
-.empty { margin: 0; color: var(--muted); font-size: 14px; }
-.empty a { color: var(--accent); text-decoration: none; }
 .pkg-list { display: flex; flex-direction: column; gap: 12px; }
 .pkg { display: flex; gap: 14px; align-items: flex-start; padding: 12px; border-radius: 14px; background: var(--surface); }
 .pkg-icon { width: 48px; height: 48px; border-radius: 11px; flex: 0 0 auto; }
@@ -531,10 +520,7 @@ h2 { margin: 0 0 12px; font-size: 12px; text-transform: uppercase; letter-spacin
       <h1>Swipt Packages</h1>
       <p class="subtitle">%s</p>
     </div>
-    <nav class="tabs" aria-label="Channel">
-      <a class="%s" href="%s">Stable</a>
-      <a class="%s" href="%s">Nightly</a>
-    </nav>
+    %s
     <code class="url">%s</code>
     <section class="panel">
       <h2>Packages</h2>
@@ -550,26 +536,10 @@ h2 { margin: 0 0 12px; font-size: 12px; text-transform: uppercase; letter-spacin
 		html.EscapeString(title),
 		html.EscapeString(spec.relRoot),
 		html.EscapeString(spec.description),
-		stableClass,
-		html.EscapeString(stableHref),
-		nightlyClass,
-		html.EscapeString(nightlyHref),
+		tabsHTML,
 		html.EscapeString(spec.url),
 		packagesHTML.String(),
 	)
-}
-
-func setControlField(control, key, value string) string {
-	prefix := key + ":"
-	lines := strings.Split(strings.TrimRight(control, "\n"), "\n")
-	for i, line := range lines {
-		if strings.HasPrefix(line, prefix) {
-			lines[i] = key + ": " + value
-			return strings.Join(lines, "\n")
-		}
-	}
-	lines = append(lines, key+": "+value)
-	return strings.Join(lines, "\n")
 }
 
 func controlField(control, key string) string {
