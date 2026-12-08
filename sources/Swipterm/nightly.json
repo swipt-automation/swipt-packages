@@ -5,21 +5,21 @@
   "packages": [
     {
       "asset": "Swipterm-iphoneos-arm64.deb",
-      "control": "Package: io.nekohasekai.swipterm\nName: Swipterm\nVersion: 0.1.2~nightly.46\nArchitecture: iphoneos-arm64\nMaintainer: nekohasekai <i@sekai.icu>\nAuthor: nekohasekai <i@sekai.icu>\nSection: Terminal Support\nPriority: optional\nDepends: firmware (>= 15.0)\nInstalled-Size: 51251\nHomepage: https://github.com/swipt-automation/Swipterm\nDescription: A Linux environment and Ghostty-based terminal for iOS.\n Boots unmodified ARM64 Linux kernels with a custom ARM64 emulator and\n native Ghostty terminal on iOS.",
-      "size": 27533136,
-      "md5": "4fe2769bacfe44b2b4ac5cfbda4bed7c",
-      "sha1": "5b2d56c10e60d4fe06532bdbe40834819f8824df",
-      "sha256": "ea2b60c8ff139ddb411195bc03e86b156733016ab6e6581b597c20e99d85965d",
-      "sha512": "ee1ff621ba51a20c5530bfeb13ac24e98672e02d5e11d65a465da3d4777839a30e95ba94ed4fa04a56a5a6d102f250ac56aebcb836accd82937c764fee630b08"
+      "control": "Package: io.nekohasekai.swipterm\nName: Swipterm\nVersion: 0.1.2~nightly.47\nArchitecture: iphoneos-arm64\nMaintainer: nekohasekai <i@sekai.icu>\nAuthor: nekohasekai <i@sekai.icu>\nSection: Terminal Support\nPriority: optional\nDepends: firmware (>= 15.0)\nInstalled-Size: 51251\nHomepage: https://github.com/swipt-automation/Swipterm\nDescription: A Linux environment and Ghostty-based terminal for iOS.\n Boots unmodified ARM64 Linux kernels with a custom ARM64 emulator and\n native Ghostty terminal on iOS.",
+      "size": 27533104,
+      "md5": "7945df97766e7cb2d00c6580065223d1",
+      "sha1": "069baf5c4f1018d23997bff2e8d6f29dfbb60d2c",
+      "sha256": "aa36ec249cbd9f50101e29da8cd725a380fb5b23cf58dcd564938c85b8f7e63d",
+      "sha512": "2c7a2c714a9bad6bcabb81859d072396e482590f8e3665be579798b68247f8bc821ebfb63c85479ccf333842bd35a098c9a3c113ac6368265db68b3d0673871a"
     },
     {
       "asset": "Swipterm-iphoneos-arm64e.deb",
-      "control": "Package: io.nekohasekai.swipterm\nName: Swipterm\nVersion: 0.1.2~nightly.46\nArchitecture: iphoneos-arm64e\nMaintainer: nekohasekai <i@sekai.icu>\nAuthor: nekohasekai <i@sekai.icu>\nSection: Terminal Support\nPriority: optional\nDepends: firmware (>= 15.0)\nInstalled-Size: 51251\nHomepage: https://github.com/swipt-automation/Swipterm\nDescription: A Linux environment and Ghostty-based terminal for iOS.\n Boots unmodified ARM64 Linux kernels with a custom ARM64 emulator and\n native Ghostty terminal on iOS.",
-      "size": 27533124,
-      "md5": "401f3b95bab8467a1717560e67a0c005",
-      "sha1": "8902390ac53754161290c50148a8d162e0635fdc",
-      "sha256": "a1660d27a58628258faf2c28f4e4e99e4777f129c79e1a7c3ed79810e6017e8c",
-      "sha512": "03e0374fa06d77f37ccaa935e323205f290b04757f504af772ffe4faaba6a01a0a41f3eb40c3971672127fdbb8ee1dbe7164cbdc4f73b2b36b2ab5cc0bed37de"
+      "control": "Package: io.nekohasekai.swipterm\nName: Swipterm\nVersion: 0.1.2~nightly.47\nArchitecture: iphoneos-arm64e\nMaintainer: nekohasekai <i@sekai.icu>\nAuthor: nekohasekai <i@sekai.icu>\nSection: Terminal Support\nPriority: optional\nDepends: firmware (>= 15.0)\nInstalled-Size: 51251\nHomepage: https://github.com/swipt-automation/Swipterm\nDescription: A Linux environment and Ghostty-based terminal for iOS.\n Boots unmodified ARM64 Linux kernels with a custom ARM64 emulator and\n native Ghostty terminal on iOS.",
+      "size": 27533032,
+      "md5": "3bba83255375de6035e02d99a9b6980a",
+      "sha1": "6a22da4a1a76888503015c54b75da077bf9ee0c5",
+      "sha256": "03de56f2ae3e2652336e3aa2d8374bf263b7f11e428ddfff9d00d2eaabaf95d0",
+      "sha512": "554158ad12c63ba02a63a8054b347b62e744f58fa880c95b55e7588d8620a2af79fb74109c98b822320df8bba2b1faf19e532d27753565cb7326e1084abb2d84"
     }
   ]
 }
