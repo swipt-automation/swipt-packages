@@ -1,0 +1,25 @@
+{
+  "repository": "swipt-automation/swipterm-darwin-system",
+  "tag": "0.1.2026122202",
+  "prerelease": false,
+  "packages": [
+    {
+      "asset": "swipterm-darwin-system-iphoneos-arm64.deb",
+      "control": "Package: io.nekohasekai.swipterm.darwin-system\nName: Swipterm macOS Base System\nVersion: 0.1.2026122202\nArchitecture: iphoneos-arm64\nMaintainer: nekohasekai <i@sekai.icu>\nAuthor: nekohasekai <i@sekai.icu>\nSection: System\nPriority: optional\nDepends: firmware (>= 15.0)\nInstalled-Size: 53776\nHomepage: https://github.com/swipt-automation/swipterm-darwin-system\nDescription: The system of the macOS containers of Swipterm.\n",
+      "size": 12495690,
+      "md5": "d635c9771ebb090be620a52f9aaabd0e",
+      "sha1": "aa88b8c9a2a087016f452168f3c63c9eb0f6f6bd",
+      "sha256": "1973e23a4a7495338f36407cab2dec8ff424e4c2f1d4a2da13174a8088c11b59",
+      "sha512": "369003c628291895f894df74f1f5e93b78e708522d9b2eec9c021c09ae9b674541c0e173a494d519155b8ecccdfaadd0843b57aeaa23fe2261986c445438de61"
+    },
+    {
+      "asset": "swipterm-darwin-system-iphoneos-arm64e.deb",
+      "control": "Package: io.nekohasekai.swipterm.darwin-system\nName: Swipterm macOS Base System\nVersion: 0.1.2026122202\nArchitecture: iphoneos-arm64e\nMaintainer: nekohasekai <i@sekai.icu>\nAuthor: nekohasekai <i@sekai.icu>\nSection: System\nPriority: optional\nDepends: firmware (>= 15.0)\nInstalled-Size: 53776\nHomepage: https://github.com/swipt-automation/swipterm-darwin-system\nDescription: The system of the macOS containers of Swipterm.\n",
+      "size": 12497320,
+      "md5": "62b865bd962b3484e3078f34997e9b6a",
+      "sha1": "7fbbd5359e732fac5efa889c3702d02dd887c67f",
+      "sha256": "f9a00e7b13429a02b4bdbb90766f023a8ebdd7df6616dd6aeb0f46b767e45690",
+      "sha512": "85f527cb3fb976f3668dbcd49c723b3cddbcc7605f086a04a8aad6fff4ab95a2564ec19f745d0ee43ec040adff6caf3e0e61bf00c1f0fc534b20202506371e91"
+    }
+  ]
+}
