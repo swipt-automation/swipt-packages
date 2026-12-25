@@ -5,21 +5,21 @@
   "packages": [
     {
       "asset": "Swipt-iphoneos-arm64.deb",
-      "control": "Package: io.nekohasekai.swipt\nName: Swipt\nVersion: 0.1.0~nightly.115\nArchitecture: iphoneos-arm64\nMaintainer: nekohasekai <i@sekai.icu>\nAuthor: nekohasekai <i@sekai.icu>\nSection: Utilities\nPriority: optional\nDepends: firmware (>= 16.4), uikittools\nInstalled-Size: 90883\nHomepage: https://swipt.io\nDescription: The universal iOS automation platform.\n Swipt automates this iPhone or iPad with JavaScript Swiplets.",
-      "size": 32148174,
-      "md5": "37665de74fb97aac7268a498bf4d0599",
-      "sha1": "4b451cb2d87c6570e33732173d2e87b868af48b0",
-      "sha256": "846fdbb4b195bd7ce9bd92ae4561bcdd8ae93592ca1b5a146fb150cc52b0d359",
-      "sha512": "3e0b116e2a2ab13f76a95cd0351cb93053f76254676889d8727a6354ddcd29331158445af73860571876785a265b4e6626142650f987010ac5dbbd6be7d42ac1"
+      "control": "Package: io.nekohasekai.swipt\nName: Swipt\nVersion: 0.1.0~nightly.116\nArchitecture: iphoneos-arm64\nMaintainer: nekohasekai <i@sekai.icu>\nAuthor: nekohasekai <i@sekai.icu>\nSection: Utilities\nPriority: optional\nDepends: firmware (>= 16.4), uikittools\nInstalled-Size: 100975\nHomepage: https://swipt.io\nDescription: The universal iOS automation platform.\n Swipt automates this iPhone or iPad with JavaScript Swiplets.",
+      "size": 37761932,
+      "md5": "3d325b76c5d39773cfca3a4f656d15c5",
+      "sha1": "7d7eb7c37708d3cd29ad40869bfd5457135ad61c",
+      "sha256": "c0a637e7ba34f3c6effacb87ac9dbf789a4f0ae55f949569fd3902ba020017ed",
+      "sha512": "3dd4f7657e653118da29a7677acc3a2420d7344e3081e4b96c572e65e3391acc0bc839415d491a1e83bdd727dbfdee33b8b1ca7f7374541a7bff97a0907bbb25"
     },
     {
       "asset": "Swipt-iphoneos-arm64e.deb",
-      "control": "Package: io.nekohasekai.swipt\nName: Swipt\nVersion: 0.1.0~nightly.115\nArchitecture: iphoneos-arm64e\nMaintainer: nekohasekai <i@sekai.icu>\nAuthor: nekohasekai <i@sekai.icu>\nSection: Utilities\nPriority: optional\nDepends: firmware (>= 16.4), uikittools\nInstalled-Size: 90883\nHomepage: https://swipt.io\nDescription: The universal iOS automation platform.\n Swipt automates this iPhone or iPad with JavaScript Swiplets.",
-      "size": 32148158,
-      "md5": "8903b4d5f694aa93c2c77af84c0f22d3",
-      "sha1": "6f7aab01874f18b6c0b5c16c52bde26a7216b0a9",
-      "sha256": "8440f03120cb0e8009b4e22cf9fde47e320974c034ba97eaad1d626bd75a7b01",
-      "sha512": "532cd749470b8504ce889eb7826f72cb9704c6844fea784a17a79f599129a0f4c65446d1e7ce74d248c9cdd8cb100777fbf221e66082922704870e73b23b4695"
+      "control": "Package: io.nekohasekai.swipt\nName: Swipt\nVersion: 0.1.0~nightly.116\nArchitecture: iphoneos-arm64e\nMaintainer: nekohasekai <i@sekai.icu>\nAuthor: nekohasekai <i@sekai.icu>\nSection: Utilities\nPriority: optional\nDepends: firmware (>= 16.4), uikittools\nInstalled-Size: 100975\nHomepage: https://swipt.io\nDescription: The universal iOS automation platform.\n Swipt automates this iPhone or iPad with JavaScript Swiplets.",
+      "size": 37761950,
+      "md5": "d7b4ff7faa2a36132f6010e79867fb74",
+      "sha1": "4dfc3209cc4b2f64887737db579e5e4dee1b9f77",
+      "sha256": "5c2c2535021aae57873bdd6fc9c6ed0d7ea92c96fafd05bbda218648b1421585",
+      "sha512": "eec938b854d02f928bca643ce0d0b511ac39c75015bde21e6a52b6ae87e0480ad38f4a2371e4a04e1a6a3a10f464a2e074dad46e6c9338ac26aba30d6ba94f7d"
     }
   ]
 }
