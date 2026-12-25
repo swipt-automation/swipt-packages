@@ -5,21 +5,21 @@
   "packages": [
     {
       "asset": "Swipt-iphoneos-arm64.deb",
-      "control": "Package: io.nekohasekai.swipt\nName: Swipt\nVersion: 0.1.0~nightly.120\nArchitecture: iphoneos-arm64\nMaintainer: nekohasekai \u003ci@sekai.icu\u003e\nAuthor: nekohasekai \u003ci@sekai.icu\u003e\nSection: Utilities\nPriority: optional\nDepends: firmware (\u003e= 16.4), uikittools\nInstalled-Size: 101011\nHomepage: https://swipt.io\nDescription: The universal iOS automation platform.\n Swipt automates this iPhone or iPad with JavaScript Swiplets.",
-      "size": 37779222,
-      "md5": "db250edaebf39f4658ffe1fe89e454cb",
-      "sha1": "c63dea6e8c3f69301738f1a45190189bef6bb892",
-      "sha256": "dc63fa914e4f0a371d4d7240ce681e0822661b610162d7bff7428ab5e33912b2",
-      "sha512": "ae84eb683beeaa46b3f21a6c88e2e4849a2c0452a67286be0de38ef1ffa7406cf4e4dfc49c58a13602b6a220a90fd7bc0965471bbfe078ce654cb0223f2a7aee"
+      "control": "Package: io.nekohasekai.swipt\nName: Swipt\nVersion: 0.1.0~nightly.121\nArchitecture: iphoneos-arm64\nMaintainer: nekohasekai \u003ci@sekai.icu\u003e\nAuthor: nekohasekai \u003ci@sekai.icu\u003e\nSection: Utilities\nPriority: optional\nDepends: firmware (\u003e= 16.4), uikittools\nInstalled-Size: 101094\nHomepage: https://swipt.io\nDescription: The universal iOS automation platform.\n Swipt automates this iPhone or iPad with JavaScript Swiplets.",
+      "size": 37797478,
+      "md5": "3a74fd5b544a73059b0be485132a121c",
+      "sha1": "fc0d679cf6953e464c6944bdb629b9a89fe51937",
+      "sha256": "98012a06fefd8772e8b2267746d76af8bbeeb675b70237a34338702544362077",
+      "sha512": "27a64f9351ad7792c785b77e5dd5a49da5c68c1b009c9d52031963a94eca0675fb1dc35fa578bc50db9eecff009a9d6771582179dbac4b448a7f27fe8173d402"
     },
     {
       "asset": "Swipt-iphoneos-arm64e.deb",
-      "control": "Package: io.nekohasekai.swipt\nName: Swipt\nVersion: 0.1.0~nightly.120\nArchitecture: iphoneos-arm64e\nMaintainer: nekohasekai \u003ci@sekai.icu\u003e\nAuthor: nekohasekai \u003ci@sekai.icu\u003e\nSection: Utilities\nPriority: optional\nDepends: firmware (\u003e= 16.4), uikittools\nInstalled-Size: 101011\nHomepage: https://swipt.io\nDescription: The universal iOS automation platform.\n Swipt automates this iPhone or iPad with JavaScript Swiplets.",
-      "size": 37778538,
-      "md5": "f675c7b010fac5ff5151853a3ddd2469",
-      "sha1": "ddaa9052211f872d2109e2794b7aa4850423c22f",
-      "sha256": "c493afc8818077eb1f37c21b7586ec822a5ba3aaa548a8c25a0e8aabc61c4fa7",
-      "sha512": "93007259dfcf28c5132ab3e7368395c10b88966de9a0063079c2fb9b5ae48dcaf8bef6a9f03cfb0b35c74fa5765cfe3d9cafe0d2b17eafe247db58d55f43903d"
+      "control": "Package: io.nekohasekai.swipt\nName: Swipt\nVersion: 0.1.0~nightly.121\nArchitecture: iphoneos-arm64e\nMaintainer: nekohasekai \u003ci@sekai.icu\u003e\nAuthor: nekohasekai \u003ci@sekai.icu\u003e\nSection: Utilities\nPriority: optional\nDepends: firmware (\u003e= 16.4), uikittools\nInstalled-Size: 101094\nHomepage: https://swipt.io\nDescription: The universal iOS automation platform.\n Swipt automates this iPhone or iPad with JavaScript Swiplets.",
+      "size": 37797322,
+      "md5": "0c2e445a14430961c2a021e616a39c9e",
+      "sha1": "c9f2a9fda6347b6e3367430c66da51ca40e99056",
+      "sha256": "a24c09e8471a222386fb022fdada06bcf81e2e27273017ecf003c51965bb3351",
+      "sha512": "bc66819f996abf17cdf25f3ed8e1bc31bfcf3b675727971385542e6af40e10c7a58f6171597585527d8d8a7db31ab19cd414291f059c0874bc7b758e208f51ba"
     }
   ],
   "altstore": {
@@ -27,20 +27,109 @@
     "bundleIdentifier": "io.nekohasekai.swipt",
     "developerName": "nekohasekai",
     "localizedDescription": "The universal iOS automation platform.",
+    "category": "utilities",
     "versions": [
       {
         "version": "0.1.0",
-        "absoluteVersion": "0.1.0 (120)",
-        "buildVersion": "120",
-        "date": "2026-12-25T13:29:57Z",
+        "absoluteVersion": "0.1.0 (121)",
+        "buildVersion": "121",
+        "date": "2026-12-25T18:04:32Z",
         "downloadURL": "https://github.com/swipt-automation/swipt/releases/download/nightly/Swipt.ipa",
-        "size": 71157826,
-        "sha256": "e07cd2102a5a267f03fa5b8c9059c982c17e6f5fc197e7b5e899a0b2bcbefeda",
+        "size": 71176231,
+        "sha256": "bc434287368045991c0cce9b1dd7b86369a4cc287d00fc1a19894a76fc106ecf",
         "minOSVersion": "16.4"
       }
     ],
     "appPermissions": {
       "entitlements": [],
+      "privacy": {
+        "NSLocalNetworkUsageDescription": "Swipt connects to developer services on this device and, if you publish its API, accepts connections on the local network.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "Swipt gets your approximate location only to keep automating this device while you use other apps or the device is locked. It doesn’t keep your location or send it anywhere.",
+        "NSLocationWhenInUseUsageDescription": "Swipt gets your approximate location only to keep automating this device while you use other apps or the device is locked. It doesn’t keep your location or send it anywhere."
+      }
+    }
+  },
+  "trollapps": {
+    "name": "Swipt",
+    "bundleIdentifier": "io.nekohasekai.swipt",
+    "developerName": "nekohasekai",
+    "localizedDescription": "The universal iOS automation platform.",
+    "category": "utilities",
+    "versions": [
+      {
+        "version": "0.1.0.121",
+        "absoluteVersion": "0.1.0 (121)",
+        "buildVersion": "121",
+        "date": "2026-12-25T18:04:32Z",
+        "downloadURL": "https://github.com/swipt-automation/swipt/releases/download/nightly/Swipt.tipa",
+        "size": 37471300,
+        "sha256": "793d2f2cd0987c27790d597837175e8f5179b5abc36498a82c4351ac57c73311",
+        "minOSVersion": "16.4"
+      }
+    ],
+    "appPermissions": {
+      "entitlements": [
+        "application-identifier",
+        "com.apple.CommCenter.fine-grained",
+        "com.apple.Pasteboard.background-access",
+        "com.apple.Pasteboard.paste-unchecked",
+        "com.apple.QuartzCore.global-capture",
+        "com.apple.QuartzCore.secure-mode",
+        "com.apple.accessibility.api",
+        "com.apple.accessibility.axauditd",
+        "com.apple.accessibility.physicalinteraction.client",
+        "com.apple.accessibility.voiceover",
+        "com.apple.backboard.client",
+        "com.apple.backboardd.launchapplications",
+        "com.apple.developer.device-information.user-assigned-device-name",
+        "com.apple.developer.kernel.extended-virtual-addressing",
+        "com.apple.developer.kernel.increased-memory-limit",
+        "com.apple.developer.networking.multicast",
+        "com.apple.frontboard.launchapplications",
+        "com.apple.hid.manager.user-access-device",
+        "com.apple.hid.system.user-access-service",
+        "com.apple.keystore.device",
+        "com.apple.locationd.simulation",
+        "com.apple.private.MobileGestalt.AllowedProtectedKeys",
+        "com.apple.private.accessibility.inspection",
+        "com.apple.private.accessibility.look-me-up-setup",
+        "com.apple.private.coreservices.canmaplsdatabase",
+        "com.apple.private.hid.client.event-dispatch",
+        "com.apple.private.hid.client.event-dispatch.internal",
+        "com.apple.private.memorystatus",
+        "com.apple.private.security.no-sandbox",
+        "com.apple.private.security.storage.AppBundles",
+        "com.apple.private.security.storage.AppDataContainers",
+        "com.apple.private.security.storage.CloudDocsDB",
+        "com.apple.private.security.storage.CloudKit",
+        "com.apple.private.security.storage.DiagnosticReports",
+        "com.apple.private.security.storage.DumpPanic",
+        "com.apple.private.security.storage.FileProvider",
+        "com.apple.private.security.storage.MobileContainerManager",
+        "com.apple.private.security.storage.MobileDocuments",
+        "com.apple.private.security.storage.Photos",
+        "com.apple.private.security.storage.PhotosLibraries",
+        "com.apple.private.security.storage.ciconia",
+        "com.apple.private.security.storage.containers",
+        "com.apple.private.security.storage.iCloudDrive",
+        "com.apple.private.security.storage.preferences",
+        "com.apple.private.security.storage.tmp",
+        "com.apple.runningboard.assertions.webkit",
+        "com.apple.runningboard.listallprocesses",
+        "com.apple.runningboard.process-state",
+        "com.apple.security.exception.mach-lookup.global-name",
+        "com.apple.security.exception.shared-preference.read-write",
+        "com.apple.security.iokit-user-client-class",
+        "com.apple.security.network.client",
+        "com.apple.security.network.server",
+        "com.apple.springboard.debugapplications",
+        "com.apple.springboard.iconState",
+        "com.apple.springboard.launchapplications",
+        "com.apple.sysmond.client",
+        "get-task-allow",
+        "platform-application",
+        "uicache.data-container-required"
+      ],
       "privacy": {
         "NSLocalNetworkUsageDescription": "Swipt connects to developer services on this device and, if you publish its API, accepts connections on the local network.",
         "NSLocationAlwaysAndWhenInUseUsageDescription": "Swipt gets your approximate location only to keep automating this device while you use other apps or the device is locked. It doesn’t keep your location or send it anywhere.",
