@@ -27,8 +27,8 @@ jobs:
         with:
           go-version-file: go.mod
           cache: false
-      - name: Build APT repository
-        run: go run .
+      - name: Build site
+        run: go run . build
       - name: Upload
         uses: actions/upload-pages-artifact@v4
         with:

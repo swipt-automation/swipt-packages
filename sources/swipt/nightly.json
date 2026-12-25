@@ -5,7 +5,7 @@
   "packages": [
     {
       "asset": "Swipt-iphoneos-arm64.deb",
-      "control": "Package: io.nekohasekai.swipt\nName: Swipt\nVersion: 0.1.0~nightly.120\nArchitecture: iphoneos-arm64\nMaintainer: nekohasekai <i@sekai.icu>\nAuthor: nekohasekai <i@sekai.icu>\nSection: Utilities\nPriority: optional\nDepends: firmware (>= 16.4), uikittools\nInstalled-Size: 101011\nHomepage: https://swipt.io\nDescription: The universal iOS automation platform.\n Swipt automates this iPhone or iPad with JavaScript Swiplets.",
+      "control": "Package: io.nekohasekai.swipt\nName: Swipt\nVersion: 0.1.0~nightly.120\nArchitecture: iphoneos-arm64\nMaintainer: nekohasekai \u003ci@sekai.icu\u003e\nAuthor: nekohasekai \u003ci@sekai.icu\u003e\nSection: Utilities\nPriority: optional\nDepends: firmware (\u003e= 16.4), uikittools\nInstalled-Size: 101011\nHomepage: https://swipt.io\nDescription: The universal iOS automation platform.\n Swipt automates this iPhone or iPad with JavaScript Swiplets.",
       "size": 37779222,
       "md5": "db250edaebf39f4658ffe1fe89e454cb",
       "sha1": "c63dea6e8c3f69301738f1a45190189bef6bb892",
@@ -14,12 +14,38 @@
     },
     {
       "asset": "Swipt-iphoneos-arm64e.deb",
-      "control": "Package: io.nekohasekai.swipt\nName: Swipt\nVersion: 0.1.0~nightly.120\nArchitecture: iphoneos-arm64e\nMaintainer: nekohasekai <i@sekai.icu>\nAuthor: nekohasekai <i@sekai.icu>\nSection: Utilities\nPriority: optional\nDepends: firmware (>= 16.4), uikittools\nInstalled-Size: 101011\nHomepage: https://swipt.io\nDescription: The universal iOS automation platform.\n Swipt automates this iPhone or iPad with JavaScript Swiplets.",
+      "control": "Package: io.nekohasekai.swipt\nName: Swipt\nVersion: 0.1.0~nightly.120\nArchitecture: iphoneos-arm64e\nMaintainer: nekohasekai \u003ci@sekai.icu\u003e\nAuthor: nekohasekai \u003ci@sekai.icu\u003e\nSection: Utilities\nPriority: optional\nDepends: firmware (\u003e= 16.4), uikittools\nInstalled-Size: 101011\nHomepage: https://swipt.io\nDescription: The universal iOS automation platform.\n Swipt automates this iPhone or iPad with JavaScript Swiplets.",
       "size": 37778538,
       "md5": "f675c7b010fac5ff5151853a3ddd2469",
       "sha1": "ddaa9052211f872d2109e2794b7aa4850423c22f",
       "sha256": "c493afc8818077eb1f37c21b7586ec822a5ba3aaa548a8c25a0e8aabc61c4fa7",
       "sha512": "93007259dfcf28c5132ab3e7368395c10b88966de9a0063079c2fb9b5ae48dcaf8bef6a9f03cfb0b35c74fa5765cfe3d9cafe0d2b17eafe247db58d55f43903d"
     }
-  ]
+  ],
+  "altstore": {
+    "name": "Swipt",
+    "bundleIdentifier": "io.nekohasekai.swipt",
+    "developerName": "nekohasekai",
+    "localizedDescription": "The universal iOS automation platform.",
+    "versions": [
+      {
+        "version": "0.1.0",
+        "absoluteVersion": "0.1.0 (120)",
+        "buildVersion": "120",
+        "date": "2026-12-25T13:29:57Z",
+        "downloadURL": "https://github.com/swipt-automation/swipt/releases/download/nightly/Swipt.ipa",
+        "size": 71157826,
+        "sha256": "e07cd2102a5a267f03fa5b8c9059c982c17e6f5fc197e7b5e899a0b2bcbefeda",
+        "minOSVersion": "16.4"
+      }
+    ],
+    "appPermissions": {
+      "entitlements": [],
+      "privacy": {
+        "NSLocalNetworkUsageDescription": "Swipt connects to developer services on this device and, if you publish its API, accepts connections on the local network.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "Swipt gets your approximate location only to keep automating this device while you use other apps or the device is locked. It doesn’t keep your location or send it anywhere.",
+        "NSLocationWhenInUseUsageDescription": "Swipt gets your approximate location only to keep automating this device while you use other apps or the device is locked. It doesn’t keep your location or send it anywhere."
+      }
+    }
+  }
 }

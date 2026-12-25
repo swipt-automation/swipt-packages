@@ -33,6 +33,8 @@ type releaseSource struct {
 	Tag        string       `json:"tag"`
 	Prerelease bool         `json:"prerelease"`
 	Packages   []debPackage `json:"packages"`
+	AltStore   *storeApp    `json:"altstore,omitempty"`
+	TrollApps  *storeApp    `json:"trollapps,omitempty"`
 }
 
 type debPackage struct {
@@ -87,10 +89,25 @@ type channelSpec struct {
 	hasStable   bool
 	cydiaIcon   []byte
 	entries     []packageEntry
+	sources     []releaseSource
 	now         time.Time
 }
 
 func main() {
+	if len(os.Args) != 2 {
+		log.Fatal("usage: swipt-packages build | sync")
+	}
+	switch os.Args[1] {
+	case "build":
+		buildSite()
+	case "sync":
+		syncReleases()
+	default:
+		log.Fatal("unknown command: ", os.Args[1])
+	}
+}
+
+func buildSite() {
 	if err := os.RemoveAll(outputRoot); err != nil {
 		log.Fatal(err)
 	}
@@ -110,11 +127,18 @@ func main() {
 		log.Fatal(err)
 	}
 
-	entries := loadEntries()
+	entries, sources := loadSources()
 	var stableEntries []packageEntry
 	for _, entry := range entries {
 		if !entry.prerelease {
 			stableEntries = append(stableEntries, entry)
+		}
+	}
+
+	var stableSources []releaseSource
+	for _, source := range sources {
+		if !source.Prerelease {
+			stableSources = append(stableSources, source)
 		}
 	}
 
@@ -130,11 +154,12 @@ func main() {
 			label:       "Swipt",
 			suite:       "stable",
 			codename:    "swipt",
-			description: "Official APT repository for Swipt iOS packages.",
+			description: "Official repository for Swipt iOS packages.",
 			nightly:     false,
 			hasStable:   true,
 			cydiaIcon:   cydiaIcon,
 			entries:     stableEntries,
+			sources:     stableSources,
 			now:         now,
 		})
 	} else {
@@ -144,7 +169,7 @@ func main() {
 		rootLanding := renderLandingPage(channelSpec{
 			url:         baseURL + "nightly/",
 			relRoot:     "",
-			description: "Official APT repository for Swipt iOS packages (nightly builds).",
+			description: "Official repository for Swipt iOS packages (nightly builds).",
 			nightly:     true,
 			hasStable:   false,
 		}, summarizePackages(entries))
@@ -162,26 +187,28 @@ func main() {
 			label:       "Swipt Nightly",
 			suite:       "nightly",
 			codename:    "swipt-nightly",
-			description: "Official APT repository for Swipt iOS packages (including nightly builds).",
+			description: "Official repository for Swipt iOS packages (including nightly builds).",
 			nightly:     true,
 			hasStable:   hasStable,
 			cydiaIcon:   cydiaIcon,
 			entries:     entries,
+			sources:     sources,
 			now:         now,
 		})
 	}
 }
 
-func loadEntries() []packageEntry {
+func loadSources() ([]packageEntry, []releaseSource) {
 	projects, err := os.ReadDir(sourcesRoot)
 	if errors.Is(err, os.ErrNotExist) {
-		return nil
+		return nil, nil
 	}
 	if err != nil {
 		log.Fatal(err)
 	}
 
 	var entries []packageEntry
+	var sources []releaseSource
 	for _, projectEntry := range projects {
 		if !projectEntry.IsDir() {
 			continue
@@ -219,6 +246,12 @@ func loadEntries() []packageEntry {
 			if err := json.Unmarshal(raw, &src); err != nil {
 				log.Fatalf("%s/%s: %v", project, file.Name(), err)
 			}
+			for _, app := range []*storeApp{src.AltStore, src.TrollApps} {
+				if app != nil {
+					app.IconURL = baseURL + iconRelPath
+				}
+			}
+			sources = append(sources, src)
 			for _, pkg := range src.Packages {
 				downloadURL := "https://github.com/" + src.Repository + "/releases/download/" + src.Tag + "/" + pkg.Asset
 				control := strings.TrimSpace(pkg.Control)
@@ -247,7 +280,7 @@ func loadEntries() []packageEntry {
 			cmp.Compare(a.downloadURL, b.downloadURL),
 		)
 	})
-	return entries
+	return entries, sources
 }
 
 func buildChannel(spec channelSpec) {
@@ -295,6 +328,7 @@ func buildChannel(spec channelSpec) {
 	if err := os.WriteFile(filepath.Join(spec.dir, "Release"), []byte(releaseText), 0o644); err != nil {
 		log.Fatal(err)
 	}
+	writeStoreSources(spec)
 	landingHTML := renderLandingPage(spec, summarizePackages(spec.entries))
 	if err := os.WriteFile(filepath.Join(spec.dir, "index.html"), []byte(landingHTML), 0o644); err != nil {
 		log.Fatal(err)
@@ -444,6 +478,12 @@ func renderLandingPage(spec channelSpec, packages []packageSummary) string {
 		)
 	}
 
+	var urlsHTML strings.Builder
+	fmt.Fprintf(&urlsHTML, `<h2>APT</h2><code class="url">%s</code>`, html.EscapeString(spec.url))
+	for _, store := range stores {
+		fmt.Fprintf(&urlsHTML, `<h2>%s</h2><code class="url">%s</code>`, store.name, html.EscapeString(spec.url+store.fileName))
+	}
+
 	var packagesHTML strings.Builder
 	packagesHTML.WriteString(`<div class="pkg-list">`)
 	for _, pkg := range packages {
@@ -495,7 +535,7 @@ h1 { margin: 0; font-size: 24px; letter-spacing: -.01em; }
 .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px; border-radius: 12px; background: var(--surface); margin-bottom: 14px; }
 .tab { text-align: center; text-decoration: none; padding: 7px 12px; border-radius: 9px; font-size: 13px; font-weight: 600; color: var(--muted); }
 .tab.active { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
-code.url { display: block; padding: 11px 14px; border-radius: 12px; background: var(--surface); font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; user-select: all; overflow-x: auto; }
+code.url { display: block; margin-bottom: 14px; padding: 11px 14px; border-radius: 12px; background: var(--surface); font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; user-select: all; overflow-x: auto; }
 .panel { border-top: 1px solid var(--border); padding-top: 18px; margin-top: 20px; }
 h2 { margin: 0 0 12px; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
 .pkg-list { display: flex; flex-direction: column; gap: 12px; }
@@ -521,7 +561,7 @@ h2 { margin: 0 0 12px; font-size: 12px; text-transform: uppercase; letter-spacin
       <p class="subtitle">%s</p>
     </div>
     %s
-    <code class="url">%s</code>
+    %s
     <section class="panel">
       <h2>Packages</h2>
       %s
@@ -537,7 +577,7 @@ h2 { margin: 0 0 12px; font-size: 12px; text-transform: uppercase; letter-spacin
 		html.EscapeString(spec.relRoot),
 		html.EscapeString(spec.description),
 		tabsHTML,
-		html.EscapeString(spec.url),
+		urlsHTML.String(),
 		packagesHTML.String(),
 	)
 }

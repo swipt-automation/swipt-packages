@@ -1,0 +1,43 @@
+name: Sync
+
+on:
+  workflow_call:
+    secrets:
+      PACKAGES_DEPLOY_KEY:
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    name: Sync
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5
+        with:
+          repository: swipt-automation/swipt-packages
+          ssh-key: ${{ secrets.PACKAGES_DEPLOY_KEY }}
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Sync releases
+        run: go run . sync
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Push
+        run: |-
+          PROJECT=${GITHUB_REPOSITORY#*/}
+          git add -A "sources/$PROJECT"
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Update $PROJECT"
+          for _ in 1 2 3; do
+            git push origin HEAD:main && exit 0
+            git pull --rebase origin main
+          done
+          exit 1

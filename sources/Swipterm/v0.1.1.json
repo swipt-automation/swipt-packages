@@ -5,7 +5,7 @@
   "packages": [
     {
       "asset": "Swipterm-iphoneos-arm64.deb",
-      "control": "Package: io.nekohasekai.swipterm\nName: Swipterm\nVersion: 0.1.1\nArchitecture: iphoneos-arm64\nMaintainer: nekohasekai <i@sekai.icu>\nAuthor: nekohasekai <i@sekai.icu>\nSection: Terminal Support\nPriority: optional\nDepends: firmware (>= 15.0)\nInstalled-Size: 49781\nHomepage: https://github.com/swipt-automation/Swipterm\nDescription: A Linux environment and Ghostty-based terminal for iOS.\n Boots unmodified ARM64 Linux kernels with a custom ARM64 emulator and\n native Ghostty terminal on iOS.",
+      "control": "Package: io.nekohasekai.swipterm\nName: Swipterm\nVersion: 0.1.1\nArchitecture: iphoneos-arm64\nMaintainer: nekohasekai \u003ci@sekai.icu\u003e\nAuthor: nekohasekai \u003ci@sekai.icu\u003e\nSection: Terminal Support\nPriority: optional\nDepends: firmware (\u003e= 15.0)\nInstalled-Size: 49781\nHomepage: https://github.com/swipt-automation/Swipterm\nDescription: A Linux environment and Ghostty-based terminal for iOS.\n Boots unmodified ARM64 Linux kernels with a custom ARM64 emulator and\n native Ghostty terminal on iOS.",
       "size": 26934270,
       "md5": "cb11189f556877e0773bbb62ce465fa1",
       "sha1": "8742ba2f2ebf4a79028cc7ebe839b46ac9ac069c",
@@ -14,12 +14,82 @@
     },
     {
       "asset": "Swipterm-iphoneos-arm64e.deb",
-      "control": "Package: io.nekohasekai.swipterm\nName: Swipterm\nVersion: 0.1.1\nArchitecture: iphoneos-arm64e\nMaintainer: nekohasekai <i@sekai.icu>\nAuthor: nekohasekai <i@sekai.icu>\nSection: Terminal Support\nPriority: optional\nDepends: firmware (>= 15.0)\nInstalled-Size: 49781\nHomepage: https://github.com/swipt-automation/Swipterm\nDescription: A Linux environment and Ghostty-based terminal for iOS.\n Boots unmodified ARM64 Linux kernels with a custom ARM64 emulator and\n native Ghostty terminal on iOS.",
+      "control": "Package: io.nekohasekai.swipterm\nName: Swipterm\nVersion: 0.1.1\nArchitecture: iphoneos-arm64e\nMaintainer: nekohasekai \u003ci@sekai.icu\u003e\nAuthor: nekohasekai \u003ci@sekai.icu\u003e\nSection: Terminal Support\nPriority: optional\nDepends: firmware (\u003e= 15.0)\nInstalled-Size: 49781\nHomepage: https://github.com/swipt-automation/Swipterm\nDescription: A Linux environment and Ghostty-based terminal for iOS.\n Boots unmodified ARM64 Linux kernels with a custom ARM64 emulator and\n native Ghostty terminal on iOS.",
       "size": 26934268,
       "md5": "7a01e3557db9d8516452018fe03bf325",
       "sha1": "4a4ecdc40c2f9d2cf36bd4dbd16cef5bbb1f846a",
       "sha256": "e6321e893fd87b2c225e4db9bfe90d621b19e880e8c0649ef9179d7208d57b4e",
       "sha512": "c0bf4a30ec38b199ddff236ea5cbd9de1dab9ceec2cb664f61334f042359047913267b2c893a37efa3778f9f39af6cc7a1f0cf96776aa6b49c2810e12f38abe5"
     }
-  ]
+  ],
+  "altstore": {
+    "name": "Swipterm",
+    "bundleIdentifier": "io.nekohasekai.swipterm",
+    "developerName": "nekohasekai",
+    "localizedDescription": "A Linux environment and Ghostty-based terminal for iOS.",
+    "category": "developer",
+    "versions": [
+      {
+        "version": "0.1.1",
+        "absoluteVersion": "0.1.1",
+        "buildVersion": "40",
+        "date": "2026-12-04T06:38:56Z",
+        "downloadURL": "https://github.com/swipt-automation/Swipterm/releases/download/v0.1.1/Swipterm.ipa",
+        "size": 27280850,
+        "sha256": "5a3b267b08864654f70cd5f94f426176732f034b3302accb4d6192aea44367c9",
+        "minOSVersion": "15.0"
+      }
+    ],
+    "appPermissions": {
+      "entitlements": [
+        "com.apple.developer.kernel.extended-virtual-addressing",
+        "com.apple.developer.kernel.increased-memory-limit"
+      ],
+      "privacy": {
+        "NSLocalNetworkUsageDescription": "Linux programs in Swipterm can connect to devices on your local network and accept connections from them.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "Linux programs in Swipterm can access your location, including in the background.",
+        "NSLocationWhenInUseUsageDescription": "Linux programs in Swipterm can access your location, including in the background."
+      }
+    }
+  },
+  "trollapps": {
+    "name": "Swipterm",
+    "bundleIdentifier": "io.nekohasekai.swipterm",
+    "developerName": "nekohasekai",
+    "localizedDescription": "A Linux environment and Ghostty-based terminal for iOS.",
+    "category": "developer",
+    "versions": [
+      {
+        "version": "0.1.1.40",
+        "absoluteVersion": "0.1.1",
+        "buildVersion": "40",
+        "date": "2026-12-04T06:38:56Z",
+        "downloadURL": "https://github.com/swipt-automation/Swipterm/releases/download/v0.1.1/Swipterm.tipa",
+        "size": 27281601,
+        "sha256": "4733839c293815cf7ebd99d989e18c5be8c79aa3c75dda4fae46be35e61b4d09",
+        "minOSVersion": "15.0"
+      }
+    ],
+    "appPermissions": {
+      "entitlements": [
+        "application-identifier",
+        "com.apple.developer.kernel.extended-virtual-addressing",
+        "com.apple.developer.kernel.increased-memory-limit",
+        "com.apple.private.security.no-sandbox",
+        "com.apple.private.security.storage.AppBundles",
+        "com.apple.private.security.storage.AppDataContainers",
+        "com.apple.private.security.storage.MobileDocuments",
+        "com.apple.security.exception.iokit-user-client-class",
+        "com.apple.security.iokit-user-client-class",
+        "com.apple.security.network.client",
+        "get-task-allow",
+        "platform-application"
+      ],
+      "privacy": {
+        "NSLocalNetworkUsageDescription": "Linux programs in Swipterm can connect to devices on your local network and accept connections from them.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "Linux programs in Swipterm can access your location, including in the background.",
+        "NSLocationWhenInUseUsageDescription": "Linux programs in Swipterm can access your location, including in the background."
+      }
+    }
+  }
 }
