@@ -5,21 +5,21 @@
   "packages": [
     {
       "asset": "SwipDebug-iphoneos-arm64.deb",
-      "control": "Package: io.nekohasekai.swipdebug\nName: SwipDebug\nVersion: 0.1.0~nightly.2\nArchitecture: iphoneos-arm64\nMaintainer: nekohasekai <i@sekai.icu>\nAuthor: nekohasekai <i@sekai.icu>\nSection: Development\nPriority: optional\nDepends: firmware (>= 17.0), uikittools\nInstalled-Size: 49987\nHomepage: https://github.com/swipt-automation/SwipDebug\nDescription: The universal CoreDevice proxy.",
-      "size": 43323312,
-      "md5": "42c2d92ed9f3e2561c9b23192acf61d4",
-      "sha1": "dbda49af41d0dda897ed43fc41f6ba58c4296c11",
-      "sha256": "da1e96e5044cc15749b76c0f08351d2688d5b68b59aad5626e9df0971ac20bf1",
-      "sha512": "562fbd132dbace524e21f5e0e02270a80738790d27e3b83eb180d4493fd291c5e02ccb2ed2f7e1fe58a9016126d9e07837d4f079f3b1d6f3248cdb9c332db91d"
+      "control": "Package: io.nekohasekai.swipdebug\nName: SwipDebug\nVersion: 0.1.0~nightly.3\nArchitecture: iphoneos-arm64\nMaintainer: nekohasekai <i@sekai.icu>\nAuthor: nekohasekai <i@sekai.icu>\nSection: Development\nPriority: optional\nDepends: firmware (>= 17.0), uikittools\nInstalled-Size: 50658\nHomepage: https://github.com/swipt-automation/SwipDebug\nDescription: The universal CoreDevice proxy.",
+      "size": 43507756,
+      "md5": "ea1d9ade94e61676bee0b64505a0f270",
+      "sha1": "6dfd7228173ab85714d1b5b803dbe1f3b2f34652",
+      "sha256": "c83bf3d6e0afff9357ae755e3cfc6b6a2fea5e66196ef5f7fbfad43a15267aa2",
+      "sha512": "69c577bd67b87d9b9f3093f93de0e3c56553499e7888dc0a5da9df3772533c88315ec114ffcd90783015b73231806aa194825d857b1276f1c50de9e9230dc6f8"
     },
     {
       "asset": "SwipDebug-iphoneos-arm64e.deb",
-      "control": "Package: io.nekohasekai.swipdebug\nName: SwipDebug\nVersion: 0.1.0~nightly.2\nArchitecture: iphoneos-arm64e\nMaintainer: nekohasekai <i@sekai.icu>\nAuthor: nekohasekai <i@sekai.icu>\nSection: Development\nPriority: optional\nDepends: firmware (>= 17.0), uikittools\nInstalled-Size: 49987\nHomepage: https://github.com/swipt-automation/SwipDebug\nDescription: The universal CoreDevice proxy.",
-      "size": 43323264,
-      "md5": "5134b29311030b2d468694ddb8d0a6b0",
-      "sha1": "3e1e38adeb3b82c5514366e8c4f79fa66bf74542",
-      "sha256": "439c0b57af379e2f6e2d703e29468ba15f77a96276672465dacec745818b5ab9",
-      "sha512": "70ba571c890f6b01748faa3e580abaf6c03edf741162e422fa6d2722359ae6c2d0d8758a70ab38b3af5d078394a58784e9429876b18267878c3bb68cbf7121b9"
+      "control": "Package: io.nekohasekai.swipdebug\nName: SwipDebug\nVersion: 0.1.0~nightly.3\nArchitecture: iphoneos-arm64e\nMaintainer: nekohasekai <i@sekai.icu>\nAuthor: nekohasekai <i@sekai.icu>\nSection: Development\nPriority: optional\nDepends: firmware (>= 17.0), uikittools\nInstalled-Size: 50658\nHomepage: https://github.com/swipt-automation/SwipDebug\nDescription: The universal CoreDevice proxy.",
+      "size": 43507714,
+      "md5": "6308d4804ba10f2f448e73ca2aef9a29",
+      "sha1": "67b4870871b001940e1721486d41d5c849f178bf",
+      "sha256": "da6e010d4853bb816f07860ac3ba5c2221bff09be5f760caabbc997605d532ec",
+      "sha512": "9f076465855cedee24cb1188bc424000b9949ec88f2630ba938acb6c9ffd17cb7ebdb580f30e60c629d18eb1f22be4577ccbddef801aaf379228d39306ffba60"
     }
   ]
 }
