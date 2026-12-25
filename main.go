@@ -22,7 +22,7 @@ import (
 )
 
 const (
-	baseURL     = "https://apt.swipt.io/"
+	baseURL     = "https://packages.swipt.io/"
 	outputRoot  = "build/site"
 	sourcesRoot = "sources"
 	assetsRoot  = "assets"
