@@ -6,6 +6,7 @@ import (
 	"log"
 	"os"
 	"path/filepath"
+	"regexp"
 	"slices"
 	"strings"
 )
@@ -78,6 +79,8 @@ func useLatestDescriptions(sources []releaseSource) {
 	}
 }
 
+var listMarker = regexp.MustCompile(`(?m)^[*-] `)
+
 func writeStoreSources(spec channelSpec) {
 	for _, store := range stores {
 		newest := make(map[string]storeApp)
@@ -88,6 +91,7 @@ func writeStoreSources(spec channelSpec) {
 			}
 			current, exists := newest[source.Repository]
 			if !exists || app.Versions[0].Date > current.Versions[0].Date {
+				app.Versions[0].LocalizedDescription = listMarker.ReplaceAllString(strings.ReplaceAll(source.Notes, "\r\n", "\n"), "• ")
 				newest[source.Repository] = *app
 			}
 		}

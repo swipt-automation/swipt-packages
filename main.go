@@ -257,7 +257,6 @@ func loadSources() ([]packageEntry, []releaseSource) {
 			for _, app := range []*storeApp{src.AltStore, src.TrollApps} {
 				if app != nil {
 					app.IconURL = baseURL + iconRelPath
-					app.Versions[0].LocalizedDescription = src.Notes
 				}
 			}
 			sources = append(sources, src)

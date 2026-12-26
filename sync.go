@@ -14,7 +14,6 @@ import (
 	"os/exec"
 	"path"
 	"path/filepath"
-	"regexp"
 	"slices"
 	"strings"
 
@@ -46,8 +45,6 @@ var storeCategories = map[string]string{
 	"public.app-category.developer-tools": "developer",
 	"public.app-category.utilities":       "utilities",
 }
-
-var listMarker = regexp.MustCompile(`(?m)^[*-] `)
 
 func syncReleases() {
 	repository := os.Getenv("GITHUB_REPOSITORY")
@@ -98,7 +95,7 @@ func syncReleases() {
 			Repository: repository,
 			Tag:        release.Tag,
 			Prerelease: release.Prerelease,
-			Notes:      listMarker.ReplaceAllString(strings.ReplaceAll(release.Body, "\r\n", "\n"), "• "),
+			Notes:      release.Body,
 			Packages:   metadata.Packages,
 			AltStore:   release.describeApp(".ipa", metadata, synced[release.Tag].AltStore),
 			TrollApps:  release.describeApp(".tipa", metadata, synced[release.Tag].TrollApps),

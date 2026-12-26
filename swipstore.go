@@ -79,7 +79,7 @@ func writeSwipStoreSource(sources []releaseSource) {
 			Version:   version.Version,
 			Build:     version.BuildVersion,
 			Date:      version.Date,
-			Notes:     version.LocalizedDescription,
+			Notes:     source.Notes,
 			MinimumOS: version.MinOSVersion,
 			URL:       version.DownloadURL,
 			Size:      version.Size,

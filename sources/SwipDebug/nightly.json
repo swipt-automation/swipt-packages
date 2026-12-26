@@ -2,7 +2,7 @@
   "repository": "swipt-automation/SwipDebug",
   "tag": "nightly",
   "prerelease": true,
-  "notes": "• Add JIT support to SwipDebugKit\n• Initial commit",
+  "notes": "* Add JIT support to SwipDebugKit\n* Initial commit",
   "packages": [
     {
       "asset": "SwipDebug-iphoneos-arm64.deb",
