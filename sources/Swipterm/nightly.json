@@ -2,25 +2,25 @@
   "repository": "swipt-automation/Swipterm",
   "tag": "nightly",
   "prerelease": true,
-  "notes": "* Fix memory exhaustion when building Swipterm in macOS containers\n* Track nightly builds in release metadata and use lightweight tags\n* Add Xcode installation and tool selection to macOS containers\n* Release the CLI background assertion when Swipterm fails to respond\n* Store developer certificates in app preferences\n* Enable JIT for Linux and macOS containers through SwipDebug\n* Fix app icons being downloaded again by every incremental update\n* Update package source links to packages.swipt.io\n* Publish AltStore and TrollApps sources through swipt-packages\n* Speed up Debug builds with a shared compilation cache\n* Run builds manually to save macOS runner time\n* Fix iOS builds canceled for lack of GitHub runners\n* Update SwiptermKit\n* Add network control and USB devices to macOS containers\n* Add audio support to containers\n* Add launchd services and SSH to macOS containers\n* Add power usage statistics to macOS containers\n* Add virtual Mac identity for Xcode accounts\n* Add macOS containers for non-jailbroken devices\n* Add Xcode account sign-in for macOS containers\n* Fix memory limit and slow process start in macOS containers\n* Keep containers running in the background by default\n* Fix clipboard prompts and background clipboard access on jailbroken devices\n* Add swipterm command for jailbroken devices\n* Add JIT support for macOS containers\n* Add macOS containers\n* Adopt explicit USB/IP device keys and snapshot API in SwiptermKit\n* Fix native kernel boot panic with xcode-27 Mach-O build\n* Adopt direct virtio-net networking from SwiptermKit\n* Adopt native Mach-O kernel builds from SwiptermKit\n* Fix missing toolbar during container installation\n* Document Swipterm’s removal from the App Store\n* Add USB/IP device management and sharing\n* Disable App Store and TestFlight uploads in CI\n* Add spaces between Chinese and Latin text in Chinese localizations\n* Block connections to lockdownd and remotepairingd in App Store builds\n* Restore location features in App Store builds\n* We are now on the App Store 🥰\n* Fix crash on Linux system shutdown\n* Add 15 Linux distributions and OCI image container sources\n* Fix dropped lines when copying console output\n* Update SwiptermKit to 0.2.2026120501\n* Add swipterm host command for running host programs\n* Launch terminal shortcuts directly instead of typing startup input\n* Add a new mount button to the empty mounts section\n* Update SwiptermKit to 0.2.2026120401\n* Fix unconditional sudo installation in container setup\n* Expand swipterm CLI with file, system, and terminal commands\n* Add host directory mounts\n* Fix repeated port forwarding badge notifications across launches\n* Support unsandboxed memory, background, and network privileges\n* Enable multicast networking entitlement and Bonjour service discovery",
+  "notes": "* Update SwiptermKit for faster container sizing and stable Xcode paths\n* Localize Apple Account sign-in and terminal controls\n* Run Xcode installations in terminal sessions\n* Support Apple Account password sign-in and verification code resends\n* Share terminal resizing and cancellation across container setup commands\n* Support initial commands and interactive input in terminal sessions\n* Add a keyboard dismissal button to the vertical terminal toolbar\n* Show progress and allow retries when measuring container size\n* Prevent the terminal toolbar from hiding on scroll\n* Merge the Debug build fix into local main\n* Fix memory exhaustion when building Swipterm in macOS containers\n* Prevent Homebrew from fetching its Git repository during installs\n* Track nightly builds in release metadata and use lightweight tags\n* Add Xcode installation and tool selection to macOS containers\n* Release the CLI background assertion when Swipterm fails to respond\n* Store developer certificates in app preferences\n* Enable JIT for Linux and macOS containers through SwipDebug\n* Fix app icons being downloaded again by every incremental update\n* Update package source links to packages.swipt.io\n* Publish AltStore and TrollApps sources through swipt-packages\n* Speed up Debug builds with a shared compilation cache\n* Run builds manually to save macOS runner time\n* Fix iOS builds canceled for lack of GitHub runners\n* Update SwiptermKit\n* Add network control and USB devices to macOS containers\n* Add audio support to containers\n* Add launchd services and SSH to macOS containers\n* Add power usage statistics to macOS containers\n* Add virtual Mac identity for Xcode accounts\n* Add macOS containers for non-jailbroken devices\n* Add Xcode account sign-in for macOS containers\n* Fix memory limit and slow process start in macOS containers\n* Keep containers running in the background by default\n* Fix clipboard prompts and background clipboard access on jailbroken devices\n* Add swipterm command for jailbroken devices\n* Add JIT support for macOS containers\n* Add macOS containers\n* Adopt explicit USB/IP device keys and snapshot API in SwiptermKit\n* Fix native kernel boot panic with xcode-27 Mach-O build\n* Adopt direct virtio-net networking from SwiptermKit\n* Adopt native Mach-O kernel builds from SwiptermKit\n* Fix missing toolbar during container installation\n* Document Swipterm’s removal from the App Store\n* Add USB/IP device management and sharing\n* Disable App Store and TestFlight uploads in CI\n* Add spaces between Chinese and Latin text in Chinese localizations\n* Block connections to lockdownd and remotepairingd in App Store builds\n* Restore location features in App Store builds\n* We are now on the App Store 🥰\n* Fix crash on Linux system shutdown\n* Add 15 Linux distributions and OCI image container sources\n* Fix dropped lines when copying console output\n* Update SwiptermKit to 0.2.2026120501\n* Add swipterm host command for running host programs\n* Launch terminal shortcuts directly instead of typing startup input\n* Add a new mount button to the empty mounts section\n* Update SwiptermKit to 0.2.2026120401\n* Fix unconditional sudo installation in container setup\n* Expand swipterm CLI with file, system, and terminal commands\n* Add host directory mounts\n* Fix repeated port forwarding badge notifications across launches\n* Support unsandboxed memory, background, and network privileges\n* Enable multicast networking entitlement and Bonjour service discovery",
   "packages": [
     {
       "asset": "Swipterm-iphoneos-arm64.deb",
-      "control": "Package: io.nekohasekai.swipterm\nName: Swipterm\nVersion: 0.1.2~nightly.69\nArchitecture: iphoneos-arm64\nMaintainer: nekohasekai \u003ci@sekai.icu\u003e\nAuthor: nekohasekai \u003ci@sekai.icu\u003e\nSection: Terminal Support\nPriority: optional\nDepends: firmware (\u003e= 15.0)\nInstalled-Size: 133743\nHomepage: https://github.com/swipt-automation/Swipterm\nDescription: A container environment and Ghostty-based terminal for iOS.\n Boots unmodified ARM64 Linux kernels and runs macOS programs natively.",
-      "size": 52245956,
-      "md5": "6f9e9079411438e43d8842f716bc4aeb",
-      "sha1": "2942b0c6776c354e5042a8ec056c5d797156e9ed",
-      "sha256": "a72988394f7565afe786f3c28c8e10ca60ece2281e7720774764fea2ec773bcc",
-      "sha512": "3cb67132a8dacd92c0b31ff209c562f8275d0c1d6311bdad78f103d2e866f7bd333d45137224aa8cca9f6403185bbd46ee0eed662b379e8c3d4acd60c992d295"
+      "control": "Package: io.nekohasekai.swipterm\nName: Swipterm\nVersion: 0.1.2~nightly.70\nArchitecture: iphoneos-arm64\nMaintainer: nekohasekai \u003ci@sekai.icu\u003e\nAuthor: nekohasekai \u003ci@sekai.icu\u003e\nSection: Terminal Support\nPriority: optional\nDepends: firmware (\u003e= 15.0)\nInstalled-Size: 135044\nHomepage: https://github.com/swipt-automation/Swipterm\nDescription: A container environment and Ghostty-based terminal for iOS.\n Boots unmodified ARM64 Linux kernels and runs macOS programs natively.",
+      "size": 52903756,
+      "md5": "21c5525477aee8c6de8d7565d33e876d",
+      "sha1": "a8598cf5c265e823f2e6f28e7251039188a92903",
+      "sha256": "6d54118a6adf3cc90a1b472e4a19fdfe4804b24318675e7b61de2a25f6bab580",
+      "sha512": "c9dc8c578add9cf14633e7fe4e441e82a66102610009c53d59f17747119e1e597fb04e1eebaf7d4ee8dc735593a908fed635f9376f355f30eeb24a7f7a0270f9"
     },
     {
       "asset": "Swipterm-iphoneos-arm64e.deb",
-      "control": "Package: io.nekohasekai.swipterm\nName: Swipterm\nVersion: 0.1.2~nightly.69\nArchitecture: iphoneos-arm64e\nMaintainer: nekohasekai \u003ci@sekai.icu\u003e\nAuthor: nekohasekai \u003ci@sekai.icu\u003e\nSection: Terminal Support\nPriority: optional\nDepends: firmware (\u003e= 15.0)\nInstalled-Size: 133743\nHomepage: https://github.com/swipt-automation/Swipterm\nDescription: A container environment and Ghostty-based terminal for iOS.\n Boots unmodified ARM64 Linux kernels and runs macOS programs natively.",
-      "size": 52240876,
-      "md5": "8c53ad0417890f589053fc3a6d6b573c",
-      "sha1": "20ddfb7e9ac9b00d95c9c3f90eb53139fbce56bc",
-      "sha256": "d94ff4e9bf8455703a1895b4fc402ce30eb922c353c0492217abdaaa1bcc4151",
-      "sha512": "451ce3b8c80445a3d6074ca21dade34392e956b69344240ebbc2c68da2436a4864e4fd2f8bb52ab5cc44a4de711c5c7947112d5f4d5d8208d9ee78b620b2f3f5"
+      "control": "Package: io.nekohasekai.swipterm\nName: Swipterm\nVersion: 0.1.2~nightly.70\nArchitecture: iphoneos-arm64e\nMaintainer: nekohasekai \u003ci@sekai.icu\u003e\nAuthor: nekohasekai \u003ci@sekai.icu\u003e\nSection: Terminal Support\nPriority: optional\nDepends: firmware (\u003e= 15.0)\nInstalled-Size: 135044\nHomepage: https://github.com/swipt-automation/Swipterm\nDescription: A container environment and Ghostty-based terminal for iOS.\n Boots unmodified ARM64 Linux kernels and runs macOS programs natively.",
+      "size": 52896600,
+      "md5": "a95daaa42625e124ed74e6a0e49591af",
+      "sha1": "cdd04a0affae834537720dc18787a50eef5b636f",
+      "sha256": "45141138a4e83c9368ed51155ed4a3829e08cafce4f8eb8aa938684293cf8e7b",
+      "sha512": "863845ecaf4544a5108109daa619be73c1fc95c4037f33eed62ff3e1d535b1b1bb44f846988c35bb14f71c265be26a3d19f93a95f172ed8cf53f6c1a285587ca"
     }
   ],
   "altstore": {
@@ -32,12 +32,12 @@
     "versions": [
       {
         "version": "0.1.2",
-        "absoluteVersion": "0.1.2 (69)",
-        "buildVersion": "69",
-        "date": "2026-12-26T10:04:33Z",
+        "absoluteVersion": "0.1.2 (70)",
+        "buildVersion": "70",
+        "date": "2026-12-26T12:56:04Z",
         "downloadURL": "https://github.com/swipt-automation/Swipterm/releases/download/nightly/Swipterm.ipa",
-        "size": 50964844,
-        "sha256": "b172307c8c95772ca98578c8ada0ee311d3db45f11ae8d68359315a594ef4955",
+        "size": 51619018,
+        "sha256": "0beb6076721dc3c955d19a804962996483fe5e145967d41f2c1d9744952cf421",
         "minOSVersion": "15.0"
       }
     ],
@@ -64,13 +64,13 @@
     "category": "developer",
     "versions": [
       {
-        "version": "0.1.2.69",
-        "absoluteVersion": "0.1.2 (69)",
-        "buildVersion": "69",
-        "date": "2026-12-26T10:04:33Z",
+        "version": "0.1.2.70",
+        "absoluteVersion": "0.1.2 (70)",
+        "buildVersion": "70",
+        "date": "2026-12-26T12:56:04Z",
         "downloadURL": "https://github.com/swipt-automation/Swipterm/releases/download/nightly/Swipterm.tipa",
-        "size": 50667010,
-        "sha256": "701a33e5346a517f0d4ba3522dfd02f24e7c4cb6e381091e464ff4eb3cce6f02",
+        "size": 51321152,
+        "sha256": "7c1ec8d308d36afc62621a81eaf7995312ac6c45f5117b48110e45d01781d3f5",
         "minOSVersion": "15.0"
       }
     ],
