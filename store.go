@@ -32,14 +32,15 @@ type storeApp struct {
 }
 
 type storeVersion struct {
-	Version         string `json:"version"`
-	AbsoluteVersion string `json:"absoluteVersion"`
-	BuildVersion    string `json:"buildVersion"`
-	Date            string `json:"date"`
-	DownloadURL     string `json:"downloadURL"`
-	Size            int64  `json:"size"`
-	SHA256          string `json:"sha256"`
-	MinOSVersion    string `json:"minOSVersion"`
+	Version              string `json:"version"`
+	AbsoluteVersion      string `json:"absoluteVersion"`
+	BuildVersion         string `json:"buildVersion"`
+	Date                 string `json:"date"`
+	DownloadURL          string `json:"downloadURL"`
+	Size                 int64  `json:"size"`
+	SHA256               string `json:"sha256"`
+	MinOSVersion         string `json:"minOSVersion"`
+	LocalizedDescription string `json:"localizedDescription,omitempty"`
 }
 
 type storePermissions struct {
@@ -54,6 +55,27 @@ var stores = []struct {
 }{
 	{"AltStore", "altstore.json", func(source releaseSource) *storeApp { return source.AltStore }},
 	{"TrollApps", "trollapps.json", func(source releaseSource) *storeApp { return source.TrollApps }},
+}
+
+func useLatestDescriptions(sources []releaseSource) {
+	for _, store := range stores {
+		latest := make(map[string]storeApp)
+		for _, source := range sources {
+			app := store.app(source)
+			if app == nil {
+				continue
+			}
+			current, exists := latest[app.BundleIdentifier]
+			if !exists || app.Versions[0].Date > current.Versions[0].Date {
+				latest[app.BundleIdentifier] = *app
+			}
+		}
+		for _, source := range sources {
+			if app := store.app(source); app != nil {
+				app.LocalizedDescription = latest[app.BundleIdentifier].LocalizedDescription
+			}
+		}
+	}
 }
 
 func writeStoreSources(spec channelSpec) {

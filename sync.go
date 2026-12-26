@@ -14,6 +14,7 @@ import (
 	"os/exec"
 	"path"
 	"path/filepath"
+	"regexp"
 	"slices"
 	"strings"
 
@@ -25,6 +26,7 @@ type githubRelease struct {
 	Draft       bool          `json:"draft"`
 	Prerelease  bool          `json:"prerelease"`
 	PublishedAt string        `json:"published_at"`
+	Body        string        `json:"body"`
 	Assets      []githubAsset `json:"assets"`
 }
 
@@ -45,9 +47,25 @@ var storeCategories = map[string]string{
 	"public.app-category.utilities":       "utilities",
 }
 
+var listMarker = regexp.MustCompile(`(?m)^[*-] `)
+
 func syncReleases() {
 	repository := os.Getenv("GITHUB_REPOSITORY")
 	projectDir := filepath.Join(sourcesRoot, path.Base(repository))
+	files, err := filepath.Glob(filepath.Join(projectDir, "*.json"))
+	if err != nil {
+		log.Fatal(err)
+	}
+	synced := make(map[string]releaseSource)
+	for _, file := range files {
+		content, err := os.ReadFile(file)
+		if err != nil {
+			log.Fatal(err)
+		}
+		var source releaseSource
+		parseJSON(content, &source)
+		synced[source.Tag] = source
+	}
 	if err := os.RemoveAll(projectDir); err != nil {
 		log.Fatal(err)
 	}
@@ -63,7 +81,6 @@ func syncReleases() {
 	})
 
 	iconSynced := false
-	appsSynced := make(map[bool]bool)
 	for _, release := range releases {
 		metadataAsset := release.asset("metadata.json")
 		if release.Draft || metadataAsset == nil {
@@ -81,12 +98,10 @@ func syncReleases() {
 			Repository: repository,
 			Tag:        release.Tag,
 			Prerelease: release.Prerelease,
+			Notes:      listMarker.ReplaceAllString(strings.ReplaceAll(release.Body, "\r\n", "\n"), "• "),
 			Packages:   metadata.Packages,
-		}
-		if !appsSynced[release.Prerelease] {
-			source.AltStore = release.describeApp(".ipa", metadata)
-			source.TrollApps = release.describeApp(".tipa", metadata)
-			appsSynced[release.Prerelease] = true
+			AltStore:   release.describeApp(".ipa", metadata, synced[release.Tag].AltStore),
+			TrollApps:  release.describeApp(".tipa", metadata, synced[release.Tag].TrollApps),
 		}
 		content, err := json.MarshalIndent(source, "", "  ")
 		if err != nil {
@@ -111,7 +126,7 @@ func (a githubAsset) download() []byte {
 	return run("curl", "-fsSL", "--retry", "3", a.DownloadURL)
 }
 
-func (r githubRelease) describeApp(extension string, metadata releaseMetadata) *storeApp {
+func (r githubRelease) describeApp(extension string, metadata releaseMetadata, synced *storeApp) *storeApp {
 	index := slices.IndexFunc(r.Assets, func(asset githubAsset) bool {
 		return path.Ext(asset.Name) == extension
 	})
@@ -119,6 +134,10 @@ func (r githubRelease) describeApp(extension string, metadata releaseMetadata) *
 		return nil
 	}
 	asset := r.Assets[index]
+	checksum := strings.TrimPrefix(asset.Digest, "sha256:")
+	if synced != nil && synced.Versions[0].SHA256 == checksum {
+		return synced
+	}
 	content := asset.download()
 	archive, err := zip.NewReader(bytes.NewReader(content), int64(len(content)))
 	if err != nil {
@@ -168,7 +187,7 @@ func (r githubRelease) describeApp(extension string, metadata releaseMetadata) *
 			Date:            r.PublishedAt,
 			DownloadURL:     asset.DownloadURL,
 			Size:            asset.Size,
-			SHA256:          strings.TrimPrefix(asset.Digest, "sha256:"),
+			SHA256:          checksum,
 			MinOSVersion:    info["MinimumOSVersion"].(string),
 		}},
 		AppPermissions: storePermissions{

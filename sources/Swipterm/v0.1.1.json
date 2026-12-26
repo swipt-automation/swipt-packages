@@ -2,6 +2,7 @@
   "repository": "swipt-automation/Swipterm",
   "tag": "v0.1.1",
   "prerelease": false,
+  "notes": "• Add native kernel support\n• Add container port forwarding panel\n• Restyle sidebar and toolbar to match terminal theme\n• Show color swatches in theme picker\n• Fixes and improvements",
   "packages": [
     {
       "asset": "Swipterm-iphoneos-arm64.deb",

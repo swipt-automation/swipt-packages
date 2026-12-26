@@ -26,15 +26,21 @@ const (
 	outputRoot  = "build/site"
 	sourcesRoot = "sources"
 	assetsRoot  = "assets"
+	nightlyTag  = "nightly"
 )
 
 type releaseSource struct {
 	Repository string       `json:"repository"`
 	Tag        string       `json:"tag"`
 	Prerelease bool         `json:"prerelease"`
+	Notes      string       `json:"notes"`
 	Packages   []debPackage `json:"packages"`
 	AltStore   *storeApp    `json:"altstore,omitempty"`
 	TrollApps  *storeApp    `json:"trollapps,omitempty"`
+}
+
+func (s releaseSource) isExperimental() bool {
+	return s.Prerelease && s.Tag != nightlyTag
 }
 
 type debPackage struct {
@@ -128,6 +134,8 @@ func buildSite() {
 	}
 
 	entries, sources := loadSources()
+	writeSwipStoreSource(sources)
+	sources = slices.DeleteFunc(sources, releaseSource.isExperimental)
 	var stableEntries []packageEntry
 	for _, entry := range entries {
 		if !entry.prerelease {
@@ -249,9 +257,13 @@ func loadSources() ([]packageEntry, []releaseSource) {
 			for _, app := range []*storeApp{src.AltStore, src.TrollApps} {
 				if app != nil {
 					app.IconURL = baseURL + iconRelPath
+					app.Versions[0].LocalizedDescription = src.Notes
 				}
 			}
 			sources = append(sources, src)
+			if src.isExperimental() {
+				continue
+			}
 			for _, pkg := range src.Packages {
 				downloadURL := "https://github.com/" + src.Repository + "/releases/download/" + src.Tag + "/" + pkg.Asset
 				control := strings.TrimSpace(pkg.Control)
@@ -280,6 +292,7 @@ func loadSources() ([]packageEntry, []releaseSource) {
 			cmp.Compare(a.downloadURL, b.downloadURL),
 		)
 	})
+	useLatestDescriptions(sources)
 	return entries, sources
 }
 

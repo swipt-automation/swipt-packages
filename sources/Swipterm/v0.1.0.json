@@ -2,6 +2,7 @@
   "repository": "swipt-automation/Swipterm",
   "tag": "v0.1.0",
   "prerelease": false,
+  "notes": "Changes since the initial public release:\n\n• Minimum version requirement lowered from iOS 17 to iOS 15, so Swipterm can now be installed on older iPhones.\n• Added a TrollApps source and an APT repository for rootless and roothide jailbreaks.\n• You can now create and switch between multiple containers, import and export containers, and manage, mount, or chroot into other containers from the active container via the `swipterm` command. That means you can now let agents manage containers.\n• Improved interpreter and JIT performance.\n• Added power usage stats, so you can now see which programs are draining battery.\n• Docker can be installed and configured during setup.\n• Tab UI on iPad and iPhone Duo.\n• Shortcuts: when creating a new tab, you can manage and open configured shortcut commands (SSH hosts and installed agents are automatically suggested).\n• When a kernel fails to boot, you can recover to another kernel or container instead of it dying.\n• Added support for 16K page-size kernels.\n• Added a Shut Down button.",
   "packages": [
     {
       "asset": "Swipterm-iphoneos-arm64.deb",
@@ -21,5 +22,75 @@
       "sha256": "a0ad2adb89de5e519f870fd785d355c79dbf3787598bb738d0785ddd360a7893",
       "sha512": "f7ed8d61f60a5a70315b0a70958eb74cfcae859abb6fa108b5d993bf0217eb98090be89618a5c339239f90a969b739c4909cfaa76136dfc7dc18e9a2939ae464"
     }
-  ]
+  ],
+  "altstore": {
+    "name": "Swipterm",
+    "bundleIdentifier": "io.nekohasekai.swipterm",
+    "developerName": "nekohasekai",
+    "localizedDescription": "A Linux environment and Ghostty-based terminal for iOS.",
+    "category": "developer",
+    "versions": [
+      {
+        "version": "0.1.0",
+        "absoluteVersion": "0.1.0",
+        "buildVersion": "35",
+        "date": "2026-11-30T10:53:54Z",
+        "downloadURL": "https://github.com/swipt-automation/Swipterm/releases/download/v0.1.0/Swipterm.ipa",
+        "size": 17107398,
+        "sha256": "dbcdf49563fcf934164ebaa2b55a8bbc586bed878eb266759f38d2c924e95d98",
+        "minOSVersion": "15.0"
+      }
+    ],
+    "appPermissions": {
+      "entitlements": [
+        "com.apple.developer.kernel.extended-virtual-addressing",
+        "com.apple.developer.kernel.increased-memory-limit"
+      ],
+      "privacy": {
+        "NSLocalNetworkUsageDescription": "Linux programs in Swipterm can connect to devices on your local network and accept connections from them.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "Linux programs in Swipterm can access your location, including in the background.",
+        "NSLocationWhenInUseUsageDescription": "Linux programs in Swipterm can access your location, including in the background."
+      }
+    }
+  },
+  "trollapps": {
+    "name": "Swipterm",
+    "bundleIdentifier": "io.nekohasekai.swipterm",
+    "developerName": "nekohasekai",
+    "localizedDescription": "A Linux environment and Ghostty-based terminal for iOS.",
+    "category": "developer",
+    "versions": [
+      {
+        "version": "0.1.0.35",
+        "absoluteVersion": "0.1.0",
+        "buildVersion": "35",
+        "date": "2026-11-30T10:53:54Z",
+        "downloadURL": "https://github.com/swipt-automation/Swipterm/releases/download/v0.1.0/Swipterm.tipa",
+        "size": 17108127,
+        "sha256": "c9785a10328e4988031cc0f218a62eb582e2bf6f72e38a8b39e70629aee63799",
+        "minOSVersion": "15.0"
+      }
+    ],
+    "appPermissions": {
+      "entitlements": [
+        "application-identifier",
+        "com.apple.developer.kernel.extended-virtual-addressing",
+        "com.apple.developer.kernel.increased-memory-limit",
+        "com.apple.private.security.no-sandbox",
+        "com.apple.private.security.storage.AppBundles",
+        "com.apple.private.security.storage.AppDataContainers",
+        "com.apple.private.security.storage.MobileDocuments",
+        "com.apple.security.exception.iokit-user-client-class",
+        "com.apple.security.iokit-user-client-class",
+        "com.apple.security.network.client",
+        "get-task-allow",
+        "platform-application"
+      ],
+      "privacy": {
+        "NSLocalNetworkUsageDescription": "Linux programs in Swipterm can connect to devices on your local network and accept connections from them.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "Linux programs in Swipterm can access your location, including in the background.",
+        "NSLocationWhenInUseUsageDescription": "Linux programs in Swipterm can access your location, including in the background."
+      }
+    }
+  }
 }
