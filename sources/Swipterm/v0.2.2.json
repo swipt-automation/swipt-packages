@@ -1,0 +1,125 @@
+{
+  "repository": "swipt-automation/Swipterm",
+  "tag": "v0.2.2",
+  "prerelease": false,
+  "notes": "* Add Xcode account support\n* Fixes and improvements",
+  "packages": [
+    {
+      "asset": "Swipterm-iphoneos-arm64.deb",
+      "control": "Package: io.nekohasekai.swipterm\nName: Swipterm\nVersion: 0.2.2\nArchitecture: iphoneos-arm64\nMaintainer: nekohasekai \u003ci@sekai.icu\u003e\nAuthor: nekohasekai \u003ci@sekai.icu\u003e\nSection: Terminal Support\nPriority: optional\nDepends: firmware (\u003e= 15.0)\nInstalled-Size: 136716\nHomepage: https://github.com/swipt-automation/Swipterm\nDescription: A container environment and Ghostty-based terminal for iOS.\n Boots unmodified ARM64 Linux kernels and runs macOS programs natively.",
+      "size": 53790550,
+      "md5": "c3976d5ab2010a7358faf914769c105c",
+      "sha1": "6377c58e86f75457817a78971ccb9af0891c698d",
+      "sha256": "6c31c02c4352906cf89f5524a91b1840bdbeb2e2b53f24e9d7146bc4b1c4da8e",
+      "sha512": "395217526093bbfbd396d72a233eaa4b053e598b57dfc7df71ac75625d288b34a2e6ee355600c75584d2754dfbc6386e43f12522a415011722f9bdfca414fd84"
+    },
+    {
+      "asset": "Swipterm-iphoneos-arm64e.deb",
+      "control": "Package: io.nekohasekai.swipterm\nName: Swipterm\nVersion: 0.2.2\nArchitecture: iphoneos-arm64e\nMaintainer: nekohasekai \u003ci@sekai.icu\u003e\nAuthor: nekohasekai \u003ci@sekai.icu\u003e\nSection: Terminal Support\nPriority: optional\nDepends: firmware (\u003e= 15.0)\nInstalled-Size: 136716\nHomepage: https://github.com/swipt-automation/Swipterm\nDescription: A container environment and Ghostty-based terminal for iOS.\n Boots unmodified ARM64 Linux kernels and runs macOS programs natively.",
+      "size": 53789760,
+      "md5": "a1426b8f0d383a060b75d01815653d0f",
+      "sha1": "c115cbc96f8e93d9d894ceb2882aecbf09d232db",
+      "sha256": "1b06e0284a59079040b91ce3f19e73177034e697456e6e0fd7750e262c49876a",
+      "sha512": "d0bf0d89325d79b717adef75bc4e715f57c28169a249bd4b1ba06f86888577df6fee09428f601dec896ae33fb25bfe05ce437245ae28851f1457d312a53ea8f6"
+    }
+  ],
+  "altstore": {
+    "name": "Swipterm",
+    "bundleIdentifier": "io.nekohasekai.swipterm",
+    "developerName": "nekohasekai",
+    "localizedDescription": "A container environment and Ghostty-based terminal for iOS.",
+    "category": "developer",
+    "versions": [
+      {
+        "version": "0.2.2",
+        "absoluteVersion": "0.2.2",
+        "buildVersion": "76",
+        "date": "2026-12-27T14:15:22Z",
+        "downloadURL": "https://github.com/swipt-automation/Swipterm/releases/download/v0.2.2/Swipterm.ipa",
+        "size": 45367246,
+        "sha256": "143b5cab3f5633ab6bceb95f4011560836c4b916ae8d41b03443cf9b50066a21",
+        "minOSVersion": "15.0"
+      }
+    ],
+    "appPermissions": {
+      "entitlements": [
+        "com.apple.developer.kernel.extended-virtual-addressing",
+        "com.apple.developer.kernel.increased-memory-limit",
+        "com.apple.developer.networking.multicast",
+        "com.apple.security.application-groups"
+      ],
+      "privacy": {
+        "NSLocalNetworkUsageDescription": "This will let programs in containers access your local network.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "This will keep containers running in the background and let programs in them access your location.",
+        "NSLocationWhenInUseUsageDescription": "This will keep containers running in the background and let programs in them access your location.",
+        "NSMicrophoneUsageDescription": "This will let programs in containers record audio."
+      }
+    }
+  },
+  "trollapps": {
+    "name": "Swipterm",
+    "bundleIdentifier": "io.nekohasekai.swipterm",
+    "developerName": "nekohasekai",
+    "localizedDescription": "A container environment and Ghostty-based terminal for iOS.",
+    "category": "developer",
+    "versions": [
+      {
+        "version": "0.2.2.76",
+        "absoluteVersion": "0.2.2",
+        "buildVersion": "76",
+        "date": "2026-12-27T14:15:22Z",
+        "downloadURL": "https://github.com/swipt-automation/Swipterm/releases/download/v0.2.2/Swipterm.tipa",
+        "size": 45069748,
+        "sha256": "603207b414b50014ab7998f120f5879619dde68cb635db306dbe9603f2e27db9",
+        "minOSVersion": "15.0"
+      }
+    ],
+    "appPermissions": {
+      "entitlements": [
+        "application-identifier",
+        "com.apple.CommCenter.fine-grained",
+        "com.apple.Pasteboard.background-access",
+        "com.apple.Pasteboard.paste-unchecked",
+        "com.apple.authkit.client.private",
+        "com.apple.developer.kernel.extended-virtual-addressing",
+        "com.apple.developer.kernel.increased-memory-limit",
+        "com.apple.developer.networking.multicast",
+        "com.apple.developer.web-browser.public-key-credential",
+        "com.apple.frontboard.launchapplications",
+        "com.apple.private.memorystatus",
+        "com.apple.private.persona-mgmt",
+        "com.apple.private.security.no-sandbox",
+        "com.apple.private.security.storage.AppBundles",
+        "com.apple.private.security.storage.AppDataContainers",
+        "com.apple.private.security.storage.CloudDocsDB",
+        "com.apple.private.security.storage.CloudKit",
+        "com.apple.private.security.storage.DiagnosticReports",
+        "com.apple.private.security.storage.DumpPanic",
+        "com.apple.private.security.storage.FileProvider",
+        "com.apple.private.security.storage.MobileContainerManager",
+        "com.apple.private.security.storage.MobileDocuments",
+        "com.apple.private.security.storage.Photos",
+        "com.apple.private.security.storage.PhotosLibraries",
+        "com.apple.private.security.storage.ciconia",
+        "com.apple.private.security.storage.containers",
+        "com.apple.private.security.storage.iCloudDrive",
+        "com.apple.private.security.storage.preferences",
+        "com.apple.private.security.storage.tmp",
+        "com.apple.private.usernotifications.bundle-identifiers",
+        "com.apple.runningboard.assertions.webkit",
+        "com.apple.security.exception.iokit-user-client-class",
+        "com.apple.security.iokit-user-client-class",
+        "com.apple.security.network.client",
+        "com.apple.security.network.server",
+        "get-task-allow",
+        "platform-application"
+      ],
+      "privacy": {
+        "NSLocalNetworkUsageDescription": "This will let programs in containers access your local network.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "This will keep containers running in the background and let programs in them access your location.",
+        "NSLocationWhenInUseUsageDescription": "This will keep containers running in the background and let programs in them access your location.",
+        "NSMicrophoneUsageDescription": "This will let programs in containers record audio."
+      }
+    }
+  }
+}
