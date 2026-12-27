@@ -3,7 +3,6 @@ package main
 import (
 	"archive/zip"
 	"bytes"
-	"cmp"
 	"debug/macho"
 	"encoding/binary"
 	"encoding/json"
@@ -72,22 +71,10 @@ func syncReleases() {
 
 	var pages [][]githubRelease
 	parseJSON(run("gh", "api", "--paginate", "--slurp", "repos/"+repository+"/releases?per_page=100"), &pages)
-	releases := slices.Concat(pages...)
-	slices.SortFunc(releases, func(a, b githubRelease) int {
-		return cmp.Compare(b.PublishedAt, a.PublishedAt)
-	})
-
-	iconSynced := false
-	for _, release := range releases {
+	for _, release := range slices.Concat(pages...) {
 		metadataAsset := release.asset("metadata.json")
 		if release.Draft || metadataAsset == nil {
 			continue
-		}
-		if icon := release.asset("icon.png"); icon != nil && !iconSynced {
-			if err := os.WriteFile(filepath.Join(projectDir, "icon.png"), icon.download(), 0o644); err != nil {
-				log.Fatal(err)
-			}
-			iconSynced = true
 		}
 		var metadata releaseMetadata
 		parseJSON(metadataAsset.download(), &metadata)

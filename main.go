@@ -93,7 +93,6 @@ type channelSpec struct {
 	description string
 	nightly     bool
 	hasStable   bool
-	cydiaIcon   []byte
 	entries     []packageEntry
 	sources     []releaseSource
 	now         time.Time
@@ -117,19 +116,7 @@ func buildSite() {
 	if err := os.RemoveAll(outputRoot); err != nil {
 		log.Fatal(err)
 	}
-	if err := os.MkdirAll(outputRoot, 0o755); err != nil {
-		log.Fatal(err)
-	}
-
-	cydiaIcon, err := os.ReadFile(filepath.Join(assetsRoot, "CydiaIcon.png"))
-	if err != nil {
-		log.Fatal(err)
-	}
-	faviconSVG, err := os.ReadFile(filepath.Join(assetsRoot, "icon.svg"))
-	if err != nil {
-		log.Fatal(err)
-	}
-	if err := os.WriteFile(filepath.Join(outputRoot, "icon.svg"), faviconSVG, 0o644); err != nil {
+	if err := os.CopyFS(outputRoot, os.DirFS(assetsRoot)); err != nil {
 		log.Fatal(err)
 	}
 
@@ -165,15 +152,11 @@ func buildSite() {
 			description: "Official repository for Swipt iOS packages.",
 			nightly:     false,
 			hasStable:   true,
-			cydiaIcon:   cydiaIcon,
 			entries:     stableEntries,
 			sources:     stableSources,
 			now:         now,
 		})
 	} else {
-		if err := os.WriteFile(filepath.Join(outputRoot, "CydiaIcon.png"), cydiaIcon, 0o644); err != nil {
-			log.Fatal(err)
-		}
 		rootLanding := renderLandingPage(channelSpec{
 			url:         baseURL + "nightly/",
 			relRoot:     "",
@@ -198,7 +181,6 @@ func buildSite() {
 			description: "Official repository for Swipt iOS packages (including nightly builds).",
 			nightly:     true,
 			hasStable:   hasStable,
-			cydiaIcon:   cydiaIcon,
 			entries:     entries,
 			sources:     sources,
 			now:         now,
@@ -224,17 +206,10 @@ func loadSources() ([]packageEntry, []releaseSource) {
 		project := projectEntry.Name()
 		projectDir := filepath.Join(sourcesRoot, project)
 
-		iconRelPath := ""
-		if iconBytes, err := os.ReadFile(filepath.Join(projectDir, "icon.png")); err == nil {
-			iconsDir := filepath.Join(outputRoot, "icons")
-			if err := os.MkdirAll(iconsDir, 0o755); err != nil {
-				log.Fatal(err)
-			}
-			iconRelPath = "icons/" + project + ".png"
-			if err := os.WriteFile(filepath.Join(outputRoot, iconRelPath), iconBytes, 0o644); err != nil {
-				log.Fatal(err)
-			}
-		} else if !errors.Is(err, os.ErrNotExist) {
+		iconRelPath := "icons/" + project + ".png"
+		if _, err := os.Stat(filepath.Join(assetsRoot, iconRelPath)); errors.Is(err, os.ErrNotExist) {
+			iconRelPath = ""
+		} else if err != nil {
 			log.Fatal(err)
 		}
 
@@ -255,7 +230,7 @@ func loadSources() ([]packageEntry, []releaseSource) {
 				log.Fatalf("%s/%s: %v", project, file.Name(), err)
 			}
 			for _, app := range []*storeApp{src.AltStore, src.TrollApps} {
-				if app != nil {
+				if app != nil && iconRelPath != "" {
 					app.IconURL = baseURL + iconRelPath
 				}
 			}
@@ -299,8 +274,14 @@ func buildChannel(spec channelSpec) {
 	if err := os.MkdirAll(spec.dir, 0o755); err != nil {
 		log.Fatal(err)
 	}
-	if err := os.WriteFile(filepath.Join(spec.dir, "CydiaIcon.png"), spec.cydiaIcon, 0o644); err != nil {
-		log.Fatal(err)
+	if spec.nightly {
+		cydiaIcon, err := os.ReadFile(filepath.Join(assetsRoot, "CydiaIcon.png"))
+		if err != nil {
+			log.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(spec.dir, "CydiaIcon.png"), cydiaIcon, 0o644); err != nil {
+			log.Fatal(err)
+		}
 	}
 
 	var packagesBuilder strings.Builder
