@@ -6,21 +6,21 @@
   "packages": [
     {
       "asset": "SwipDebug-iphoneos-arm64.deb",
-      "control": "Package: io.nekohasekai.swipdebug\nName: SwipDebug\nVersion: 0.1.2~nightly.11\nArchitecture: iphoneos-arm64\nMaintainer: nekohasekai \u003ci@sekai.icu\u003e\nAuthor: nekohasekai \u003ci@sekai.icu\u003e\nSection: Development\nPriority: optional\nDepends: firmware (\u003e= 17.0), uikittools\nInstalled-Size: 51911\nHomepage: https://github.com/swipt-automation/SwipDebug\nDescription: The universal CoreDevice proxy.",
-      "size": 44017316,
-      "md5": "16fa333cf0da02bcd54d5ef63a144e0a",
-      "sha1": "f6a3329f56f01ec0c0dfb2e881085ca85b722f39",
-      "sha256": "2c6a6a77a05f93ebd22eba49793044986944f810a8ccad0969578206300c6bb7",
-      "sha512": "f889b90b4589ba755d7103de73313a432ea33cc45c4e2a02d07a4b79cb52e000715acdc0686c3fc6b9aaace0786a57ac8b2982f89317296eaaa0998b3a2adef1"
+      "control": "Package: io.nekohasekai.swipdebug\nName: SwipDebug\nVersion: 0.1.2~nightly.12\nArchitecture: iphoneos-arm64\nMaintainer: nekohasekai \u003ci@sekai.icu\u003e\nAuthor: nekohasekai \u003ci@sekai.icu\u003e\nSection: Development\nPriority: optional\nDepends: firmware (\u003e= 17.0), uikittools\nInstalled-Size: 52456\nHomepage: https://github.com/swipt-automation/SwipDebug\nDescription: The universal CoreDevice proxy.",
+      "size": 44216002,
+      "md5": "78a991a9a43dad4ccd42ecceb48246ca",
+      "sha1": "cf7179aa64ce7080a0ec83c03b451d97f893dc8a",
+      "sha256": "d737b8062539fe26958d50f4d6d566c2605649fa2e239578ec02a37f5ce9998b",
+      "sha512": "2341e8be912fe4e715f2a8724f50a5750587888eec60ef45e1bafbe18601915232ceb1f758f554bcee98316f1e0e57fc41f65f3fe9b9469c7ef709be879fd9b1"
     },
     {
       "asset": "SwipDebug-iphoneos-arm64e.deb",
-      "control": "Package: io.nekohasekai.swipdebug\nName: SwipDebug\nVersion: 0.1.2~nightly.11\nArchitecture: iphoneos-arm64e\nMaintainer: nekohasekai \u003ci@sekai.icu\u003e\nAuthor: nekohasekai \u003ci@sekai.icu\u003e\nSection: Development\nPriority: optional\nDepends: firmware (\u003e= 17.0), uikittools\nInstalled-Size: 51911\nHomepage: https://github.com/swipt-automation/SwipDebug\nDescription: The universal CoreDevice proxy.",
-      "size": 44017178,
-      "md5": "a2cacd6f44a2213fd4a6275c5d42c156",
-      "sha1": "fd04596501bc9f2f6f1560bcf89ebaf5cba7b82d",
-      "sha256": "19d49bd2bdf10b8f12159303b1a64d6df87b85e42e992dad7d99651c27f42641",
-      "sha512": "0ed22db0a39cc224eca67311faf33eff3f2c121d523a5efc34b4f131ca27331496229b5ebe37105736e350863186d858ccf5e0e3add3f4c3487a49b86efca5aa"
+      "control": "Package: io.nekohasekai.swipdebug\nName: SwipDebug\nVersion: 0.1.2~nightly.12\nArchitecture: iphoneos-arm64e\nMaintainer: nekohasekai \u003ci@sekai.icu\u003e\nAuthor: nekohasekai \u003ci@sekai.icu\u003e\nSection: Development\nPriority: optional\nDepends: firmware (\u003e= 17.0), uikittools\nInstalled-Size: 52456\nHomepage: https://github.com/swipt-automation/SwipDebug\nDescription: The universal CoreDevice proxy.",
+      "size": 44215602,
+      "md5": "a149bb15b74e900733f8be433f294cb2",
+      "sha1": "e6fbc8bb2a4011e69d905162adfe793ab034fbf5",
+      "sha256": "b1f4edcdca79d4a4d6a3275bf9d09e3c2e73d8423d9510b60b88fee411428d16",
+      "sha512": "dd5f127518a559056b9dc2c912a5c7693b820f016bc552235b129a6824e3008b62bf6edf6659dd143ea5e96b1a9dccb317c219f88f327b0bfee14eaaf53f55ef"
     }
   ],
   "altstore": {
@@ -32,12 +32,12 @@
     "versions": [
       {
         "version": "0.1.2",
-        "absoluteVersion": "0.1.2 (11)",
-        "buildVersion": "11",
-        "date": "2026-12-27T09:51:34Z",
+        "absoluteVersion": "0.1.2 (12)",
+        "buildVersion": "12",
+        "date": "2026-12-27T10:27:00Z",
         "downloadURL": "https://github.com/swipt-automation/SwipDebug/releases/download/nightly/SwipDebug.ipa",
-        "size": 43992128,
-        "sha256": "a6396b7b4a664bc8f059912a9e49d862b0dbc40a26b03347bcc58b5f097f3ea5",
+        "size": 44225355,
+        "sha256": "c33887e2bfddfc86ef6cbdd02a0849a6d0c2ce244120006d17926bbf7e67316d",
         "minOSVersion": "17.0"
       }
     ],
@@ -58,13 +58,13 @@
     "category": "developer",
     "versions": [
       {
-        "version": "0.1.2.11",
-        "absoluteVersion": "0.1.2 (11)",
-        "buildVersion": "11",
-        "date": "2026-12-27T09:51:34Z",
+        "version": "0.1.2.12",
+        "absoluteVersion": "0.1.2 (12)",
+        "buildVersion": "12",
+        "date": "2026-12-27T10:27:00Z",
         "downloadURL": "https://github.com/swipt-automation/SwipDebug/releases/download/nightly/SwipDebug.tipa",
-        "size": 43997836,
-        "sha256": "a5c803273b4d24fc5139a35381027a6ce160f82ed5ee02c92304691ee20143e0",
+        "size": 44226701,
+        "sha256": "0cf4933462601dcfb500f1ba14a2697b679e86f900e5a19055739a25493bf44e",
         "minOSVersion": "17.0"
       }
     ],
