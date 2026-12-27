@@ -2,25 +2,25 @@
   "repository": "swipt-automation/Swipterm",
   "tag": "nightly",
   "prerelease": true,
-  "notes": "* Update SwiptermKit for the latest container systems\n* Fix hidden errors in Swipterm and improve Xcode account management\n* Update SwipDebugKit to 0.1.2\n* Automate Swipterm nightly builds on Linux ARM64\n* Reduce the size of the bundled macOS base system",
+  "notes": "* Support manual and local Swipterm nightly releases\n* Open terminal management sheets fully expanded\n* Fix Xcode account and team labels and add sign-out controls\n* Unify developer certificate setup and reject expired imports\n* Update SwiptermKit for the latest container systems\n* Fix hidden errors in Swipterm and improve Xcode account management\n* Update SwipDebugKit to 0.1.2\n* Automate Swipterm nightly builds on Linux ARM64\n* Reduce the size of the bundled macOS base system",
   "packages": [
     {
       "asset": "Swipterm-iphoneos-arm64.deb",
-      "control": "Package: io.nekohasekai.swipterm\nName: Swipterm\nVersion: 0.2.2~nightly.75\nArchitecture: iphoneos-arm64\nMaintainer: nekohasekai \u003ci@sekai.icu\u003e\nAuthor: nekohasekai \u003ci@sekai.icu\u003e\nSection: Terminal Support\nPriority: optional\nDepends: firmware (\u003e= 15.0)\nInstalled-Size: 136657\nHomepage: https://github.com/swipt-automation/Swipterm\nDescription: A container environment and Ghostty-based terminal for iOS.\n Boots unmodified ARM64 Linux kernels and runs macOS programs natively.",
-      "size": 53553666,
-      "md5": "b1f2b85660ba36cf335112d19008155b",
-      "sha1": "7bfdd205e6b4d7c650a4c44268799dca4d5eddc9",
-      "sha256": "a14a7db37174c26177778aac9ba79f803d051afc5ac2b8dd258074b000ccb688",
-      "sha512": "103dcb45c2caa9068521f824ed2edcdee7b9606f89863bca4248b5f5ab2f343edb74e45245331ef7df547fd98653d8ac6625f1db6b4ba3887c24f245408959c2"
+      "control": "Package: io.nekohasekai.swipterm\nName: Swipterm\nVersion: 0.2.2~nightly.76\nArchitecture: iphoneos-arm64\nMaintainer: nekohasekai \u003ci@sekai.icu\u003e\nAuthor: nekohasekai \u003ci@sekai.icu\u003e\nSection: Terminal Support\nPriority: optional\nDepends: firmware (\u003e= 15.0)\nInstalled-Size: 136716\nHomepage: https://github.com/swipt-automation/Swipterm\nDescription: A container environment and Ghostty-based terminal for iOS.\n Boots unmodified ARM64 Linux kernels and runs macOS programs natively.",
+      "size": 53790558,
+      "md5": "689d30bfa398181da96e38e4d8ff1752",
+      "sha1": "f7187d658b6cba6420b2d502036f02b1a6fbb1c0",
+      "sha256": "e08109d498e64f62c6da21354165e31101d803e0d63e21de6713f3b637baab3f",
+      "sha512": "6103977ce7dde55e065a2885b35712bcbdd6920a02674d72075bb733578d534a2f570aca55d1417dfac0a6929743722061d20a5ce228a71fc7a0783d44255da9"
     },
     {
       "asset": "Swipterm-iphoneos-arm64e.deb",
-      "control": "Package: io.nekohasekai.swipterm\nName: Swipterm\nVersion: 0.2.2~nightly.75\nArchitecture: iphoneos-arm64e\nMaintainer: nekohasekai \u003ci@sekai.icu\u003e\nAuthor: nekohasekai \u003ci@sekai.icu\u003e\nSection: Terminal Support\nPriority: optional\nDepends: firmware (\u003e= 15.0)\nInstalled-Size: 136657\nHomepage: https://github.com/swipt-automation/Swipterm\nDescription: A container environment and Ghostty-based terminal for iOS.\n Boots unmodified ARM64 Linux kernels and runs macOS programs natively.",
-      "size": 53549682,
-      "md5": "17c4eeee05fbc2314f1543d5b1d30a05",
-      "sha1": "dbd8a8279f9f7bfa46be3d9563291ae4afaa9991",
-      "sha256": "daf4552b1d50504899e568b21d2f4602143e22387150b9173a8c15f4fe3fc295",
-      "sha512": "f9484af05e27e8d3321188c0921d7544fbe827427d7e76e647c97ac282c91087427caba2863a94b4a3815055ba27abdddccdd91acb929e8b5cce304ba676d117"
+      "control": "Package: io.nekohasekai.swipterm\nName: Swipterm\nVersion: 0.2.2~nightly.76\nArchitecture: iphoneos-arm64e\nMaintainer: nekohasekai \u003ci@sekai.icu\u003e\nAuthor: nekohasekai \u003ci@sekai.icu\u003e\nSection: Terminal Support\nPriority: optional\nDepends: firmware (\u003e= 15.0)\nInstalled-Size: 136716\nHomepage: https://github.com/swipt-automation/Swipterm\nDescription: A container environment and Ghostty-based terminal for iOS.\n Boots unmodified ARM64 Linux kernels and runs macOS programs natively.",
+      "size": 53789766,
+      "md5": "6ccd8aef55abd70014b2af88800bcdc1",
+      "sha1": "20fb5b5eec55d81d03780b1cd55deacc7930514c",
+      "sha256": "4492ceffe391b97bffc029e4d55febe35e3e31c09ec0658db10cbcf2a6dc89ef",
+      "sha512": "3de40abb8fc8dcc2f8ec70c2219f73d42431649fb9ea322be541b27fa2efa228343e8cd5d0a50b5293092c5f546094961672707d83763be2d38e46d699de0905"
     }
   ],
   "altstore": {
@@ -32,12 +32,12 @@
     "versions": [
       {
         "version": "0.2.2",
-        "absoluteVersion": "0.2.2 (75)",
-        "buildVersion": "75",
-        "date": "2026-12-27T12:27:33Z",
+        "absoluteVersion": "0.2.2 (76)",
+        "buildVersion": "76",
+        "date": "2026-12-27T14:12:58Z",
         "downloadURL": "https://github.com/swipt-automation/Swipterm/releases/download/nightly/Swipterm.ipa",
-        "size": 46014358,
-        "sha256": "84e3610c15a76f0012e5ffddbe3baf8fa65f08eb9112c38a34c7702ce230bbf4",
+        "size": 45367246,
+        "sha256": "143b5cab3f5633ab6bceb95f4011560836c4b916ae8d41b03443cf9b50066a21",
         "minOSVersion": "15.0"
       }
     ],
@@ -64,13 +64,13 @@
     "category": "developer",
     "versions": [
       {
-        "version": "0.2.2.75",
-        "absoluteVersion": "0.2.2 (75)",
-        "buildVersion": "75",
-        "date": "2026-12-27T12:27:33Z",
+        "version": "0.2.2.76",
+        "absoluteVersion": "0.2.2 (76)",
+        "buildVersion": "76",
+        "date": "2026-12-27T14:12:58Z",
         "downloadURL": "https://github.com/swipt-automation/Swipterm/releases/download/nightly/Swipterm.tipa",
-        "size": 45709504,
-        "sha256": "88469e55db37ee6f7a6ac9aa269b1bfc24509ae0a48dbcfd92ae2225d7abcf2e",
+        "size": 45069748,
+        "sha256": "603207b414b50014ab7998f120f5879619dde68cb635db306dbe9603f2e27db9",
         "minOSVersion": "15.0"
       }
     ],
