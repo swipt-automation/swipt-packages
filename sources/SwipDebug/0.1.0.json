@@ -2,7 +2,7 @@
   "repository": "swipt-automation/SwipDebug",
   "tag": "0.1.0",
   "prerelease": false,
-  "notes": "Initial release",
+  "notes": "* Initial release",
   "packages": [
     {
       "asset": "SwipDebug-iphoneos-arm64.deb",
