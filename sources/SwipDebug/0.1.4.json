@@ -2,7 +2,7 @@
   "repository": "swipt-automation/SwipDebug",
   "tag": "0.1.4",
   "prerelease": false,
-  "notes": "Refactor JIT support\nUpdate DDI to 27C47 (Xcode 27.3)\nFixes and improvements",
+  "notes": "* Refactor JIT support\n* Update DDI to 27C47 (Xcode 27.3)\n* Fixes and improvements",
   "packages": [
     {
       "asset": "SwipDebug-iphoneos-arm64.deb",
