@@ -2,7 +2,7 @@
   "repository": "swipt-automation/SwipDebug",
   "tag": "nightly",
   "prerelease": true,
-  "notes": "* Remove unnecessary restrictions on connecting to device services\n* Share Xcode compilation cache across worktrees\n* Refactor JIT support",
+  "notes": "* Expose the installation check in SwipDebugKit\n* Remove unnecessary restrictions on connecting to device services\n* Share Xcode compilation cache across worktrees\n* Refactor JIT support",
   "packages": [
     {
       "asset": "SwipDebug-iphoneos-arm64.deb",
