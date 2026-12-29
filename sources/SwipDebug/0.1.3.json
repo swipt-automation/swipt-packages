@@ -1,0 +1,97 @@
+{
+  "repository": "swipt-automation/SwipDebug",
+  "tag": "0.1.3",
+  "prerelease": false,
+  "notes": "* Remove the pairing requirement for jailbreak and TrollStore builds\n* Other fixes and improvements",
+  "packages": [
+    {
+      "asset": "SwipDebug-iphoneos-arm64.deb",
+      "control": "Package: io.nekohasekai.swipdebug\nName: SwipDebug\nVersion: 0.1.3\nArchitecture: iphoneos-arm64\nMaintainer: nekohasekai \u003ci@sekai.icu\u003e\nAuthor: nekohasekai \u003ci@sekai.icu\u003e\nSection: Development\nPriority: optional\nDepends: firmware (\u003e= 17.0), uikittools\nInstalled-Size: 52627\nHomepage: https://github.com/swipt-automation/SwipDebug\nDescription: The universal CoreDevice proxy.",
+      "size": 44263104,
+      "md5": "4adbd657146fef6de6b9816493c26ad1",
+      "sha1": "8f0d986aa9e6bb5dee233c9c0b95a49ae9b89af7",
+      "sha256": "976002dd41786f79c803164ca5afc7f47e019a145c3625a123de6bde9a8739c9",
+      "sha512": "eb0de440be57e7b0e92c226d07826070199894cc8d45e27a90a6ed5ab58b2b3b89ad3ccbf2ffc40a03b014cd3449038795c7d5bb3ed1f65c1348f4c5af45d1f4"
+    },
+    {
+      "asset": "SwipDebug-iphoneos-arm64e.deb",
+      "control": "Package: io.nekohasekai.swipdebug\nName: SwipDebug\nVersion: 0.1.3\nArchitecture: iphoneos-arm64e\nMaintainer: nekohasekai \u003ci@sekai.icu\u003e\nAuthor: nekohasekai \u003ci@sekai.icu\u003e\nSection: Development\nPriority: optional\nDepends: firmware (\u003e= 17.0), uikittools\nInstalled-Size: 52627\nHomepage: https://github.com/swipt-automation/SwipDebug\nDescription: The universal CoreDevice proxy.",
+      "size": 44263488,
+      "md5": "b34c87cdc3afd5740112249e90e92c1f",
+      "sha1": "0f7c6d8e45dfa818ed5e47727ce0ced7d1551d4d",
+      "sha256": "0f197628ad3fb93c71c8cd987babb9e494770f635b511e7c30f3d268a3896d9d",
+      "sha512": "ed005e47daec22ad27744b64456110771f8883430fab51ec837efddbc41ba161b51ce2e7c37124ca60c95451966f66bf583eb273c259211fe4b2767455ebadb0"
+    }
+  ],
+  "altstore": {
+    "name": "SwipDebug",
+    "bundleIdentifier": "io.nekohasekai.swipdebug",
+    "developerName": "nekohasekai",
+    "localizedDescription": "The universal CoreDevice proxy.",
+    "category": "developer",
+    "versions": [
+      {
+        "version": "0.1.3",
+        "absoluteVersion": "0.1.3",
+        "buildVersion": "15",
+        "date": "2026-12-29T02:00:11Z",
+        "downloadURL": "https://github.com/swipt-automation/SwipDebug/releases/download/0.1.3/SwipDebug.ipa",
+        "size": 44284776,
+        "sha256": "a9c2ebe4db43340f243b6d69f31b698fc6e30ed3fbf1a79c4526fb059dfdad27",
+        "minOSVersion": "17.0"
+      }
+    ],
+    "appPermissions": {
+      "entitlements": [],
+      "privacy": {
+        "NSLocalNetworkUsageDescription": "SwipDebug connects to developer services on this device and lets other apps on it find them.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "SwipDebug gets your approximate location only to keep running while you use other apps or the device is locked. It doesn’t keep your location or send it anywhere.",
+        "NSLocationWhenInUseUsageDescription": "SwipDebug gets your approximate location only to keep running while you use other apps or the device is locked. It doesn’t keep your location or send it anywhere."
+      }
+    }
+  },
+  "trollapps": {
+    "name": "SwipDebug",
+    "bundleIdentifier": "io.nekohasekai.swipdebug",
+    "developerName": "nekohasekai",
+    "localizedDescription": "The universal CoreDevice proxy.",
+    "category": "developer",
+    "versions": [
+      {
+        "version": "0.1.3.15",
+        "absoluteVersion": "0.1.3",
+        "buildVersion": "15",
+        "date": "2026-12-29T02:00:11Z",
+        "downloadURL": "https://github.com/swipt-automation/SwipDebug/releases/download/0.1.3/SwipDebug.tipa",
+        "size": 44290354,
+        "sha256": "e004d8f6e1a4556096d756702149620d8101fcd7abeb018d67c8042ebd916a3d",
+        "minOSVersion": "17.0"
+      }
+    ],
+    "appPermissions": {
+      "entitlements": [
+        "application-identifier",
+        "com.apple.CommCenter.fine-grained",
+        "com.apple.developer.kernel.extended-virtual-addressing",
+        "com.apple.developer.kernel.increased-memory-limit",
+        "com.apple.developer.networking.multicast",
+        "com.apple.private.memorystatus",
+        "com.apple.private.remoted.coredevice",
+        "com.apple.private.security.no-sandbox",
+        "com.apple.private.security.storage.AppDataContainers",
+        "com.apple.private.security.storage.MobileDocuments",
+        "com.apple.private.usernotifications.bundle-identifiers",
+        "com.apple.runningboard.assertions.webkit",
+        "com.apple.security.network.client",
+        "com.apple.security.network.server",
+        "platform-application",
+        "uicache.data-container-required"
+      ],
+      "privacy": {
+        "NSLocalNetworkUsageDescription": "SwipDebug connects to developer services on this device and lets other apps on it find them.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "SwipDebug gets your approximate location only to keep running while you use other apps or the device is locked. It doesn’t keep your location or send it anywhere.",
+        "NSLocationWhenInUseUsageDescription": "SwipDebug gets your approximate location only to keep running while you use other apps or the device is locked. It doesn’t keep your location or send it anywhere."
+      }
+    }
+  }
+}
