@@ -2,7 +2,7 @@
   "repository": "swipt-automation/SwipDebug",
   "tag": "0.1.4",
   "prerelease": false,
-  "notes": "* Add support for JIT scripts to SwipDebugKit, replacing `enableJIT(in:)`\n* Expose the installation check in SwipDebugKit\n* License SwipDebugKit under MIT\n* Remove unnecessary restrictions on connecting to device services",
+  "notes": "Refactor JIT support\nUpdate DDI\nFixes and improvements",
   "packages": [
     {
       "asset": "SwipDebug-iphoneos-arm64.deb",
