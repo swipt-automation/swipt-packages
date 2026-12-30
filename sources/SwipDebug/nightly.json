@@ -2,7 +2,7 @@
   "repository": "swipt-automation/SwipDebug",
   "tag": "nightly",
   "prerelease": true,
-  "notes": "* Fix libcoredevice dependency on a removed commit\n* Update libcoredevice\n* Fix proxied device sessions dropped when device services change",
+  "notes": "* Update libcoredevice\n* Fix proxied device sessions dropped when device services change",
   "packages": [
     {
       "asset": "SwipDebug-iphoneos-arm64.deb",
