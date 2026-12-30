@@ -2,25 +2,25 @@
   "repository": "swipt-automation/Swipterm",
   "tag": "nightly",
   "prerelease": true,
-  "notes": "* Fix make fmt breaking actor isolation in nonisolated extensions\n* Remove iOS Simulator support\n* Remove App Store screenshot generation\n* Update localizations\n* Add a Mac command line tool for controlling Swipterm remotely\n* Add Apple device pairing and management\n* Install Xcode in the background and manage Xcode teams and profiles through app operations\n* Support managing JIT, developer certificates, and tools from the command line\n* Share files and run commands through app operations\n* Manage USB devices and host mounts through app operations\n* Support managing terminal sessions without visible terminals\n* Manage fonts, themes, and Ghostty configuration through app operations\n* Manage ports, power usage, and location through app operations\n* Manage containers through app operations and report their failures\n* Unify command line commands and interface actions as app operations\n* Add structured errors, traces, and background tasks for app operations\n* Fix terminals taking keyboard focus while other views are presented\n* Fix misleading messages in Apple Account sign-in\n* Fix wrong status and creators of Xcode signing certificates\n* Support multicast and shared host port bindings in macOS containers\n* Support clipboard types, items, and local-only content in macOS containers\n* Update SwipDebugKit to 0.1.6\n* Share Xcode compilation cache across worktrees\n* Add native APFS support for macOS containers",
+  "notes": "* Update SwiptermKit for APFS and device proxy fixes\n* Fix false JIT activation errors after session disconnects\n* Fix make fmt breaking actor isolation in nonisolated extensions\n* Remove iOS Simulator support\n* Remove App Store screenshot generation\n* Update localizations\n* Add a Mac command line tool for controlling Swipterm remotely\n* Add Apple device pairing and management\n* Install Xcode in the background and manage Xcode teams and profiles through app operations\n* Support managing JIT, developer certificates, and tools from the command line\n* Share files and run commands through app operations\n* Manage USB devices and host mounts through app operations\n* Support managing terminal sessions without visible terminals\n* Manage fonts, themes, and Ghostty configuration through app operations\n* Manage ports, power usage, and location through app operations\n* Manage containers through app operations and report their failures\n* Unify command line commands and interface actions as app operations\n* Add structured errors, traces, and background tasks for app operations\n* Fix terminals taking keyboard focus while other views are presented\n* Fix misleading messages in Apple Account sign-in\n* Fix wrong status and creators of Xcode signing certificates\n* Support multicast and shared host port bindings in macOS containers\n* Support clipboard types, items, and local-only content in macOS containers\n* Update SwipDebugKit to 0.1.6\n* Share Xcode compilation cache across worktrees\n* Add native APFS support for macOS containers",
   "packages": [
     {
       "asset": "Swipterm-iphoneos-arm64.deb",
-      "control": "Package: io.nekohasekai.swipterm\nName: Swipterm\nVersion: 0.2.6~nightly.85\nArchitecture: iphoneos-arm64\nMaintainer: nekohasekai \u003ci@sekai.icu\u003e\nAuthor: nekohasekai \u003ci@sekai.icu\u003e\nSection: Terminal Support\nPriority: optional\nDepends: firmware (\u003e= 15.0)\nInstalled-Size: 238703\nHomepage: https://github.com/swipt-automation/Swipterm\nDescription: A container environment and Ghostty-based terminal for iOS.\n Boots unmodified ARM64 Linux kernels and runs macOS programs natively.",
-      "size": 77191642,
-      "md5": "2db8bef2c39aa5556678825e0d3d72a9",
-      "sha1": "263a5d7b2eeb72ad4c148d60490d08953e7735ef",
-      "sha256": "e935010ef0f7cd125128a0b8ba230ca235792088d8468719abf028180a705f24",
-      "sha512": "cbfff56f31ec697191f6b49ede223e5ccd94c35fe3eab06cef19df31eb5832711688f6db06ed918a3ca018a61de6e05e293fd63aa8de2176f8814d52c6c69450"
+      "control": "Package: io.nekohasekai.swipterm\nName: Swipterm\nVersion: 0.2.6~nightly.86\nArchitecture: iphoneos-arm64\nMaintainer: nekohasekai \u003ci@sekai.icu\u003e\nAuthor: nekohasekai \u003ci@sekai.icu\u003e\nSection: Terminal Support\nPriority: optional\nDepends: firmware (\u003e= 15.0)\nInstalled-Size: 238703\nHomepage: https://github.com/swipt-automation/Swipterm\nDescription: A container environment and Ghostty-based terminal for iOS.\n Boots unmodified ARM64 Linux kernels and runs macOS programs natively.",
+      "size": 77191124,
+      "md5": "294e38e05270722cb617fa8fadc5c04e",
+      "sha1": "432dba50c75771ea4cabb4c1e096ff1c061e3ef8",
+      "sha256": "c414f15d68480e33742640223a898fc6b326ecfd02e24d777bc9a53763655326",
+      "sha512": "c2b7266b563e6464db8ae30335594b371fc571f95b0d6615733f88553a3e77f2bee2a4d878c49ef54cd41f3308ec7ef02eba29b76045afff2a9bb7dabc24aece"
     },
     {
       "asset": "Swipterm-iphoneos-arm64e.deb",
-      "control": "Package: io.nekohasekai.swipterm\nName: Swipterm\nVersion: 0.2.6~nightly.85\nArchitecture: iphoneos-arm64e\nMaintainer: nekohasekai \u003ci@sekai.icu\u003e\nAuthor: nekohasekai \u003ci@sekai.icu\u003e\nSection: Terminal Support\nPriority: optional\nDepends: firmware (\u003e= 15.0)\nInstalled-Size: 238703\nHomepage: https://github.com/swipt-automation/Swipterm\nDescription: A container environment and Ghostty-based terminal for iOS.\n Boots unmodified ARM64 Linux kernels and runs macOS programs natively.",
-      "size": 77193968,
-      "md5": "8c041732a240f693dde41a865cbebd15",
-      "sha1": "0519ec1809f4e82a2ab35a1ab0e506c9d65b3068",
-      "sha256": "db27d3fcaf433718b9e030fbc68bcd5d63b562cc8390a2349122788b573bfba5",
-      "sha512": "b889d976bb8618c63edcf0e94b8fe8105ff3e7a80b7455cfd49627a0bbd15b4109a0660045ef77cb16ad98b78af6c32993feee43fe8c98acb5a98e5cbd934f9f"
+      "control": "Package: io.nekohasekai.swipterm\nName: Swipterm\nVersion: 0.2.6~nightly.86\nArchitecture: iphoneos-arm64e\nMaintainer: nekohasekai \u003ci@sekai.icu\u003e\nAuthor: nekohasekai \u003ci@sekai.icu\u003e\nSection: Terminal Support\nPriority: optional\nDepends: firmware (\u003e= 15.0)\nInstalled-Size: 238703\nHomepage: https://github.com/swipt-automation/Swipterm\nDescription: A container environment and Ghostty-based terminal for iOS.\n Boots unmodified ARM64 Linux kernels and runs macOS programs natively.",
+      "size": 77194168,
+      "md5": "7994b90495af6d263e6c8945ffe2323c",
+      "sha1": "ad70e0fd43bbd1576816cd76f33b19ced8f47e8c",
+      "sha256": "74d162814272332f9335f84e35b358b3cf75d62d76e0bea7a3b3e7d4b0b6dde1",
+      "sha512": "984a7e2cc117afe8b01c248edbb03ccd091ec2b9c638c7e70ad67734016a17f53b6a41358c4db7ad8e1a9278993e85895fe1d23ef489d5a66981f2585c364a5e"
     }
   ],
   "altstore": {
@@ -32,12 +32,12 @@
     "versions": [
       {
         "version": "0.2.6",
-        "absoluteVersion": "0.2.6 (85)",
-        "buildVersion": "85",
-        "date": "2026-12-30T13:20:32Z",
+        "absoluteVersion": "0.2.6 (86)",
+        "buildVersion": "86",
+        "date": "2026-12-30T15:23:31Z",
         "downloadURL": "https://github.com/swipt-automation/Swipterm/releases/download/nightly/Swipterm.ipa",
-        "size": 80287971,
-        "sha256": "aafa90fa6d132c018775f5401e98a90f3277a3654f9c442dfd467872e5e5a563",
+        "size": 80217469,
+        "sha256": "b4230db9bd95de68280b11205721336b27eb3ace676654b819b8b0acc0d566ef",
         "minOSVersion": "15.0"
       }
     ],
@@ -64,13 +64,13 @@
     "category": "developer",
     "versions": [
       {
-        "version": "0.2.6.85",
-        "absoluteVersion": "0.2.6 (85)",
-        "buildVersion": "85",
-        "date": "2026-12-30T13:20:32Z",
+        "version": "0.2.6.86",
+        "absoluteVersion": "0.2.6 (86)",
+        "buildVersion": "86",
+        "date": "2026-12-30T15:23:31Z",
         "downloadURL": "https://github.com/swipt-automation/Swipterm/releases/download/nightly/Swipterm.tipa",
-        "size": 79770916,
-        "sha256": "6b963b958feb9af87415318859f55365e4b89854fcbf7967f36177a526cedbc3",
+        "size": 79700423,
+        "sha256": "6e2ee9f5cb8d6ad400bc8ab05113f9f838705fa5cc0dcdc278e4cf3f6a7caa09",
         "minOSVersion": "15.0"
       }
     ],
